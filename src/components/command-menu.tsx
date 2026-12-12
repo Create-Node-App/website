@@ -68,15 +68,15 @@ export function CommandMenu({ open, onOpenChange, templates = [], extensions = [
 
   const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Tab' || !containerRef.current) return;
-    const focusables = Array.from(
+    const focusableElements = Array.from(
       containerRef.current.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       ),
     ).filter((el) => el.offsetParent !== null);
-    if (focusables.length === 0) return;
+    if (focusableElements.length === 0) return;
 
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
     const active = document.activeElement;
 
     if (e.shiftKey) {
