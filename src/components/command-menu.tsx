@@ -17,30 +17,81 @@ export function CommandMenu({ open, onOpenChange, templates = [], extensions = [
   const router = useRouter();
   const { performanceMode, togglePerformanceMode } = usePerformanceMode();
   const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = React.useRef<HTMLElement | null>(null);
+  const skipRestoreFocusRef = React.useRef(false);
+
+  const closeWithoutNavigation = React.useCallback(() => {
+    skipRestoreFocusRef.current = false;
+    onOpenChange(false);
+  }, [onOpenChange]);
 
   React.useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        onOpenChange(!open);
+        if (open) {
+          closeWithoutNavigation();
+        } else {
+          onOpenChange(true);
+        }
       }
-      if (e.key === 'Escape') {
-        onOpenChange(false);
+      if (e.key === 'Escape' && open) {
+        e.preventDefault();
+        closeWithoutNavigation();
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onOpenChange]);
+  }, [open, onOpenChange, closeWithoutNavigation]);
 
   React.useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      skipRestoreFocusRef.current = false;
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+      return () => {
+        document.body.style.overflow = '';
+      };
     } else {
       document.body.style.overflow = '';
+      if (!skipRestoreFocusRef.current && previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus();
+      }
+      previousFocusRef.current = null;
+      skipRestoreFocusRef.current = false;
     }
   }, [open]);
 
+  const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab' || !containerRef.current) return;
+    const focusables = Array.from(
+      containerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => el.offsetParent !== null);
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+
+    if (e.shiftKey) {
+      if (active === first || !containerRef.current.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !containerRef.current.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   const run = (cb: () => void) => {
+    skipRestoreFocusRef.current = true;
     cb();
     onOpenChange(false);
   };
@@ -53,6 +104,12 @@ export function CommandMenu({ open, onOpenChange, templates = [], extensions = [
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
+      onKeyDown={handleDialogKeyDown}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          closeWithoutNavigation();
+        }
+      }}
       className="fixed inset-0 z-100 flex items-start justify-center px-4 pt-24 md:pt-40 pb-10 backdrop-blur-xs bg-background/50 transition-opacity"
     >
       <Command
@@ -61,12 +118,13 @@ export function CommandMenu({ open, onOpenChange, templates = [], extensions = [
       >
         <div className="flex items-center border-b">
           <Command.Input
-            autoFocus
+            ref={inputRef}
             placeholder="Search templates, extensions, docs..."
             className="flex h-12 w-full bg-transparent px-4 text-sm outline-hidden placeholder:text-muted-foreground"
           />
           <button
-            onClick={() => onOpenChange(false)}
+            type="button"
+            onClick={closeWithoutNavigation}
             className="px-3 text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Close command menu"
           >

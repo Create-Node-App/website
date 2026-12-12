@@ -146,7 +146,7 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(100%,20rem)]">
+            <SheetContent side="right" className="w-[min(100%,20rem)] overflow-y-auto">
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2 font-display">
                   <BrandLogo size={24} />

@@ -36,6 +36,10 @@ export function TemplatesPageClient({ initialTemplates, initialCategories }: Tem
   }, [categoryParam]);
 
   useEffect(() => {
+    setSearchQuery(searchParam);
+  }, [searchParam]);
+
+  useEffect(() => {
     if (initialTemplates && initialCategories) return;
     async function fetchData() {
       setIsLoading(true);

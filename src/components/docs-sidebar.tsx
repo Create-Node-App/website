@@ -113,7 +113,7 @@ function SidebarContent() {
                         className={cn(
                           'ml-auto text-[10px] font-bold rounded px-1.5 py-0.5 leading-none',
                           active
-                            ? 'bg-primary-foreground/20 text-primary-foreground'
+                            ? 'border border-primary-foreground/40 bg-transparent text-primary-foreground'
                             : 'bg-primary text-primary-foreground',
                         )}
                       >
@@ -163,7 +163,7 @@ export function DocsSidebar() {
               <Menu className="h-4 w-4" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-72 p-0 pt-6">
+          <SheetContent side="left" className="w-72 p-0 pt-6 overflow-y-auto">
             <SheetHeader className="px-4 pb-2">
               <SheetTitle className="flex items-center justify-between">
                 Docs Navigation

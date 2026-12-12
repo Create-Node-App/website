@@ -67,7 +67,8 @@ const STACKS = [
 
 export function AnimatedTerminal() {
   const [stackIdx, setStackIdx] = useState(0);
-  const [visibleLines, setVisibleLines] = useState(STACKS[0].lines.length);
+  const [runId, setRunId] = useState(0);
+  const [visibleLines, setVisibleLines] = useState(1);
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export function AnimatedTerminal() {
       lineTimers.forEach(clearTimeout);
       clearTimeout(cycleTimer);
     };
-  }, [stackIdx]);
+  }, [stackIdx, runId]);
 
   useEffect(() => {
     const t = setInterval(() => setCursorVisible((v) => !v), 530);
@@ -105,18 +106,26 @@ export function AnimatedTerminal() {
         <span className="h-3 w-3 rounded-full bg-amber-500/80" />
         <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
         <span className="ml-2 text-xs font-medium text-foreground/80">{stack.label}</span>
-        <div className="ml-auto flex gap-1.5" aria-hidden="true">
+        <div className="ml-auto flex gap-0.5" role="group" aria-label="Example stack demos">
           {STACKS.map((s, i) => (
             <button
               key={s.label}
               type="button"
-              tabIndex={-1}
+              aria-label={`Show ${s.label}`}
+              aria-pressed={i === stackIdx}
               onClick={() => {
                 setVisibleLines(1);
                 setStackIdx(i);
+                setRunId((prev) => prev + 1);
               }}
-              className={`h-2 w-2 rounded-full transition-colors ${i === stackIdx ? 'bg-primary' : 'bg-muted-foreground/35'}`}
-            />
+              className="flex h-6 w-6 items-center justify-center rounded-full transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  i === stackIdx ? 'bg-primary' : 'bg-muted-foreground/35 hover:bg-muted-foreground/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

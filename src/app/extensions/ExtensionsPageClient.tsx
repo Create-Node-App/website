@@ -21,16 +21,21 @@ export function ExtensionsPageClient({ initialExtensions }: ExtensionsPageClient
   const router = useRouter();
   const searchParams = useSearchParams();
   const typeParam = searchParams.get('type') || '';
+  const searchParam = searchParams.get('search') || '';
 
   const [extensions, setExtensions] = useState<Extension[]>(initialExtensions ?? []);
   const [isLoading, setIsLoading] = useState(!initialExtensions);
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
+  const [searchQuery, setSearchQuery] = useState(searchParam);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedType, setSelectedType] = useState(typeParam);
 
   useEffect(() => {
     setSelectedType(typeParam);
   }, [typeParam]);
+
+  useEffect(() => {
+    setSearchQuery(searchParam);
+  }, [searchParam]);
 
   useEffect(() => {
     if (initialExtensions) return;
