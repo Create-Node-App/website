@@ -23,12 +23,19 @@ export function validateExtension(data: unknown): Extension | null {
   return result.data;
 }
 
+// Format single or multi-value template/extension type for display
+export function formatTypeLabel(type: string | string[]): string {
+  return Array.isArray(type) ? type.join(', ') : type;
+}
+
 // Validate compatibility between template and extension
 export function isCompatible(template: Template, extension: Extension): boolean {
-  if (Array.isArray(extension.type)) {
-    return extension.type.includes(template.type);
+  const templateTypes = Array.isArray(template.type) ? template.type : [template.type];
+  const extensionTypes = Array.isArray(extension.type) ? extension.type : [extension.type];
+  if (extensionTypes.includes('all')) {
+    return true;
   }
-  return extension.type === template.type;
+  return templateTypes.some((type) => extensionTypes.includes(type));
 }
 
 export function cn(...inputs: ClassValue[]) {

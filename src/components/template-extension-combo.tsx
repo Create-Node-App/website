@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Extension, Template } from '@/lib/schemas';
+import { formatTypeLabel } from '@/lib/utils';
 
 interface TemplateExtensionComboProps {
   template: Template;
@@ -20,7 +21,7 @@ export function TemplateExtensionCombo({ template, extension }: TemplateExtensio
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-medium wrap-break-word">{template.name}</h3>
-                  <p className="text-xs text-muted-foreground">{template.type}</p>
+                  <p className="text-xs text-muted-foreground">{formatTypeLabel(template.type)}</p>
                 </div>
               </div>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rotate-90 sm:rotate-0 self-center" />

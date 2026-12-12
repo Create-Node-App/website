@@ -36,6 +36,19 @@ describe('templateSchema', () => {
     expect(templateSchema.safeParse(validTemplate).success).toBe(true);
   });
 
+  it('should validate a template with array type', () => {
+    const validTemplate = {
+      name: 'Vulpi Vite Starter',
+      description: 'Cross-platform Vulpi desktop app with React, Vite, and TypeScript.',
+      url: 'https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vite-starter',
+      type: ['vulpi', 'react'],
+      category: 'desktop-applications',
+      labels: ['Vulpi', 'Desktop', 'React', 'Vite', 'TypeScript'],
+      slug: 'vulpi-starter',
+    };
+    expect(templateSchema.safeParse(validTemplate).success).toBe(true);
+  });
+
   it('should reject a template with invalid url', () => {
     const invalidTemplate = {
       name: 'React Vite Starter',
@@ -79,7 +92,7 @@ describe('extensionSchema', () => {
 });
 
 describe('templatesDataSchema', () => {
-  it('should validate complete templates data', () => {
+  it('should validate complete templates data including desktop-applications and vulpi entries', () => {
     const validData = {
       templates: [
         {
@@ -91,16 +104,35 @@ describe('templatesDataSchema', () => {
           labels: ['React'],
           slug: 'react-vite-starter',
         },
+        {
+          name: 'Vulpi Vite Starter',
+          description: 'Cross-platform Vulpi desktop app.',
+          url: 'https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vite-starter',
+          type: ['vulpi', 'react'],
+          category: 'desktop-applications',
+          labels: ['Vulpi', 'Desktop', 'WebView'],
+          slug: 'vulpi-starter',
+        },
       ],
       extensions: [
         {
           name: 'Tailwind CSS',
           description: 'Add Tailwind CSS.',
           url: 'https://github.com/example/tailwind',
-          type: 'react',
+          type: ['react', 'vulpi'],
           category: 'UI',
           labels: ['CSS'],
           slug: 'tailwind-css',
+        },
+        {
+          name: 'Vulpi Desktop',
+          description: 'Add a native Vulpi desktop shell.',
+          url: 'https://github.com/Create-Node-App/cna-templates/tree/main/extensions/vulpi-desktop',
+          type: ['react', 'astro'],
+          category: 'Cross Platform',
+          labels: ['Vulpi', 'Desktop'],
+          slug: 'vulpi-desktop',
+          incompatibleWith: ['react-electron-vite'],
         },
       ],
       categories: [
@@ -110,6 +142,13 @@ describe('templatesDataSchema', () => {
           description: 'Templates for building web interfaces.',
           details: 'Build web interfaces.',
           labels: ['Frontend'],
+        },
+        {
+          slug: 'desktop-applications',
+          name: 'Desktop Applications',
+          description: 'Cross-platform native desktop starters powered by Vulpi.',
+          details: 'Native desktop app with system webview rendering.',
+          labels: ['Desktop', 'Vulpi', 'WebView'],
         },
       ],
     };

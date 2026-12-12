@@ -3,7 +3,7 @@ import { Package } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Template } from '@/lib/schemas';
-import { cn } from '@/lib/utils';
+import { cn, formatTypeLabel } from '@/lib/utils';
 
 interface TemplateCardProps {
   template: Template;
@@ -12,10 +12,12 @@ interface TemplateCardProps {
 const categoryColors: Record<string, string> = {
   'frontend-applications': 'border-l-amber-500',
   'backend-applications': 'border-l-teal-500',
+  'fullstack-applications': 'border-l-violet-500',
   'full-stack-applications': 'border-l-violet-500',
   'monorepo-boilerplate': 'border-l-blue-500',
   'user-acceptance-testing': 'border-l-orange-500',
   'web-extension': 'border-l-cyan-500',
+  'desktop-applications': 'border-l-emerald-500',
 };
 
 export function TemplateCard({ template }: TemplateCardProps) {
@@ -57,7 +59,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
           )}
         </div>
       </CardContent>
-      <CardFooter className="text-xs text-muted-foreground">Type: {template.type}</CardFooter>
+      <CardFooter className="text-xs text-muted-foreground">Type: {formatTypeLabel(template.type)}</CardFooter>
     </Card>
   );
 }

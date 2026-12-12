@@ -1,10 +1,23 @@
-import { ArrowLeft, ArrowRight, Globe, Layers, Package, Server, Settings, Terminal, Wrench, Zap } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Globe,
+  Layers,
+  Monitor,
+  Package,
+  Server,
+  Settings,
+  Terminal,
+  Wrench,
+  Zap,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getTemplatesData } from '@/lib/data';
+import { formatTypeLabel } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Templates | Create Awesome Node App Documentation',
@@ -29,6 +42,7 @@ const typeIcons: Record<string, React.ReactNode> = {
   remix: <Globe className="h-5 w-5 text-primary" />,
   astro: <Globe className="h-5 w-5 text-primary" />,
   hono: <Server className="h-5 w-5 text-primary" />,
+  vulpi: <Monitor className="h-5 w-5 text-primary" />,
 };
 
 export default async function DocsTemplatesPage() {
@@ -89,26 +103,29 @@ export default async function DocsTemplatesPage() {
             </p>
 
             <div className="grid gap-4 md:grid-cols-2 mt-4">
-              {templates.map((t) => (
-                <Card key={t.slug}>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="flex items-center gap-2">
-                      {typeIcons[t.type] ?? <Layers className="h-5 w-5 text-primary" />}
-                      {t.name}
-                    </CardTitle>
-                    <CardDescription>{t.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs text-muted-foreground mb-3 font-mono">type: {t.type}</p>
-                    <Button variant="outline" size="sm" asChild>
-                      <Link href={`/templates/${t.slug}`}>
-                        View template
-                        <ArrowRight className="ml-2 h-3 w-3" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
+              {templates.map((t) => {
+                const primaryType = Array.isArray(t.type) ? (t.type[0] ?? '') : t.type;
+                return (
+                  <Card key={t.slug}>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2">
+                        {typeIcons[primaryType] ?? <Layers className="h-5 w-5 text-primary" />}
+                        {t.name}
+                      </CardTitle>
+                      <CardDescription>{t.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-xs text-muted-foreground mb-3 font-mono">type: {formatTypeLabel(t.type)}</p>
+                      <Button variant="outline" size="sm" asChild>
+                        <Link href={`/templates/${t.slug}`}>
+                          View template
+                          <ArrowRight className="ml-2 h-3 w-3" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
 
             <div className="flex justify-center mt-6">

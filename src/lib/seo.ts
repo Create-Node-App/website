@@ -53,7 +53,7 @@ export function templateSoftwareJsonLd(template: {
   labels: string[];
   url: string;
   category: string;
-  type: string;
+  type: string | string[];
 }) {
   return {
     '@context': 'https://schema.org',
