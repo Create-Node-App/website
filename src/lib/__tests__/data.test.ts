@@ -22,7 +22,7 @@ describe('getTemplatesData', () => {
         {
           slug: 'desktop-applications',
           name: 'Desktop Applications',
-          description: 'Cross-platform native desktop starters powered by Vulpi and web frontends.',
+          description: 'Cross-platform native desktop starters powered by Vulpi and web UIs.',
           details: 'Native desktop app with system webview rendering and typed IPC.',
           labels: ['Desktop', 'Vulpi', 'WebView', 'V', 'Native'],
         },
