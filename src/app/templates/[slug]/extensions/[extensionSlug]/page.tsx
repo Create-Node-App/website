@@ -15,7 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getTemplatesData } from '@/lib/data';
 import type { Extension, Template } from '@/lib/schemas';
-import { isCompatible } from '@/lib/utils';
+import { formatTypeLabel, isCompatible } from '@/lib/utils';
 
 export default function TemplateExtensionPage({
   params,
@@ -71,6 +71,8 @@ export default function TemplateExtensionPage({
 
   if (!template || !extension) return null;
 
+  const templateTypeLabel = formatTypeLabel(template.type);
+
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1">
@@ -115,7 +117,7 @@ export default function TemplateExtensionPage({
                       {template.name} + {extension.name}
                     </h1>
                     <p className="text-muted-foreground">
-                      Enhance your {template.type} project with {extension.name}
+                      Enhance your {templateTypeLabel} project with {extension.name}
                     </p>
                   </div>
                 </div>
@@ -166,8 +168,7 @@ export default function TemplateExtensionPage({
                       <p>
                         The {template.name} template and {extension.name} extension work together seamlessly to provide
                         an enhanced development experience. This combination gives you all the benefits of the{' '}
-                        {template.type}
-                        template with the added functionality of {extension.name}.
+                        {templateTypeLabel} template with the added functionality of {extension.name}.
                       </p>
 
                       <p>
@@ -178,7 +179,7 @@ export default function TemplateExtensionPage({
                         <li>Accelerate your development workflow</li>
                         <li>Add powerful features specific to {extension.name}</li>
                         <li>Maintain a clean, well-structured codebase</li>
-                        <li>Follow best practices for {template.type} development</li>
+                        <li>Follow best practices for {templateTypeLabel} development</li>
                       </ul>
                     </div>
                   </TabsContent>
@@ -358,7 +359,7 @@ export default function TemplateExtensionPage({
                     <div className="flex items-center">
                       <Check className="h-5 w-5 mr-2 text-green-500" />
                       <span>
-                        A {template.type} project with {template.name}
+                        A {templateTypeLabel} project with {template.name}
                       </span>
                     </div>
                     <div className="flex items-center">
@@ -375,7 +376,7 @@ export default function TemplateExtensionPage({
                     </div>
                     <div className="flex items-center">
                       <Check className="h-5 w-5 mr-2 text-green-500" />
-                      <span>Best practices for {template.type} development</span>
+                      <span>Best practices for {templateTypeLabel} development</span>
                     </div>
                   </CardContent>
                 </Card>

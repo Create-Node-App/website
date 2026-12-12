@@ -1,4 +1,4 @@
-import { ArrowRight, Code, Database, GitBranch, Globe, Layers, TestTube } from 'lucide-react';
+import { ArrowRight, Code, Database, GitBranch, Globe, Layers, Monitor, TestTube } from 'lucide-react';
 import Link from 'next/link';
 import type React from 'react';
 
@@ -19,6 +19,7 @@ export function TemplateCategories({ categories }: TemplateCategoriesProps) {
     'monorepo-boilerplate': <GitBranch className="h-5 w-5 text-green-500" />,
     'user-acceptance-testing': <TestTube className="h-5 w-5 text-amber-500" />,
     'web-extension': <Globe className="h-5 w-5 text-blue-500" />,
+    'desktop-applications': <Monitor className="h-5 w-5 text-emerald-500" />,
   };
 
   // Map of category slugs to their respective color classes
@@ -52,6 +53,11 @@ export function TemplateCategories({ categories }: TemplateCategoriesProps) {
       bg: 'from-blue-500/20 to-cyan-500/20',
       hover: 'from-blue-500/40 to-cyan-500/40',
       border: 'border-blue-500/40',
+    },
+    'desktop-applications': {
+      bg: 'from-emerald-500/20 to-teal-500/20',
+      hover: 'from-emerald-500/40 to-teal-500/40',
+      border: 'border-emerald-500/40',
     },
   };
 

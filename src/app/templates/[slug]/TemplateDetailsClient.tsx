@@ -1,5 +1,5 @@
 'use client';
-import { ArrowLeft, ArrowRight, Check, Code, Github, Package, Puzzle, Server } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Code, Github, Monitor, Package, Puzzle, Server } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import { AnimatedGradient } from '@/components/animated-gradient';
@@ -13,18 +13,25 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Extension, Template } from '@/lib/schemas';
+import { formatTypeLabel } from '@/lib/utils';
 
-function getTemplateIcon(type: string) {
-  switch (type) {
-    case 'react':
-    case 'vue':
-      return <Code className="h-6 w-6 text-primary" />;
-    case 'nestjs':
-    case 'express':
-      return <Server className="h-6 w-6 text-primary" />;
-    default:
-      return <Package className="h-6 w-6 text-primary" />;
+function getTemplateIcon(type: string | string[]) {
+  const types = Array.isArray(type) ? type : [type];
+  if (types.includes('vulpi')) {
+    return <Monitor className="h-6 w-6 text-primary" />;
   }
+  if (types.includes('react') || types.includes('vue')) {
+    return <Code className="h-6 w-6 text-primary" />;
+  }
+  if (
+    types.includes('nestjs') ||
+    types.includes('nestjs-backend') ||
+    types.includes('express') ||
+    types.includes('hono')
+  ) {
+    return <Server className="h-6 w-6 text-primary" />;
+  }
+  return <Package className="h-6 w-6 text-primary" />;
 }
 
 export interface TemplateDetailsClientProps {
@@ -101,8 +108,9 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                       About this template
                     </h3>
                     <p>
-                      This template provides a solid foundation for building {template.type} applications. It comes with
-                      all the essential tools and configurations to help you get started quickly.
+                      This template provides a solid foundation for building {formatTypeLabel(template.type)}{' '}
+                      applications. It comes with all the essential tools and configurations to help you get started
+                      quickly.
                     </p>
                     <p>
                       The {template.name} template is designed to help developers jumpstart their projects with best
@@ -221,7 +229,9 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 <CardContent className="space-y-4">
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
                     <span className="text-muted-foreground shrink-0">Type</span>
-                    <span className="font-medium min-w-0 wrap-break-word sm:text-right">{template.type}</span>
+                    <span className="font-medium min-w-0 wrap-break-word sm:text-right">
+                      {formatTypeLabel(template.type)}
+                    </span>
                   </div>
                   <Separator />
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">

@@ -14,7 +14,7 @@ export const templateSchema = z.object({
   name: z.string(),
   description: z.string(),
   url: z.string().url(),
-  type: z.string(),
+  type: z.union([z.string(), z.array(z.string())]),
   category: z.string(),
   labels: z.array(z.string()),
   slug: z.string(),
@@ -29,6 +29,7 @@ export const extensionSchema = z.object({
   category: z.string(),
   labels: z.array(z.string()),
   slug: z.string(),
+  incompatibleWith: z.array(z.string()).optional(),
 });
 
 // TemplatesData schema
