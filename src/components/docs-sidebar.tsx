@@ -102,14 +102,21 @@ function SidebarContent() {
                     className={cn(
                       'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors',
                       active
-                        ? 'bg-primary/10 text-primary font-medium'
+                        ? 'bg-primary text-primary-foreground font-semibold'
                         : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                     )}
                   >
                     {item.icon}
                     {item.label}
                     {item.badge && (
-                      <span className="ml-auto text-[10px] font-semibold rounded px-1 py-0.5 bg-primary/15 text-primary leading-none">
+                      <span
+                        className={cn(
+                          'ml-auto text-[10px] font-bold rounded px-1.5 py-0.5 leading-none',
+                          active
+                            ? 'bg-primary-foreground/20 text-primary-foreground'
+                            : 'bg-primary text-primary-foreground',
+                        )}
+                      >
                         {item.badge}
                       </span>
                     )}

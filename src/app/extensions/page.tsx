@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTemplatesData } from '@/lib/data';
 import { ExtensionsPageClient } from './ExtensionsPageClient';
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ExtensionsPage() {
-  return <ExtensionsPageClient />;
+export default async function ExtensionsPage() {
+  const { extensions } = await getTemplatesData();
+  return <ExtensionsPageClient initialExtensions={extensions} />;
 }

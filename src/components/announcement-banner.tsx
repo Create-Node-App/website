@@ -6,24 +6,21 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-const bannerVariants = cva(
-  'relative w-full flex items-center justify-center px-4 md:px-6 py-3 text-sm md:text-base font-medium',
-  {
-    variants: {
-      variant: {
-        gradient: 'bg-linear-to-r from-amber-600 via-amber-500 to-teal-600 text-white',
-        subtle: 'bg-[hsl(var(--background))] border-b border-border/60 text-foreground/90 dark:text-foreground/80',
-        accent: 'bg-[hsl(var(--primary)/0.15)] text-foreground',
-      },
-      size: {
-        sm: 'py-2 text-xs md:text-sm',
-        md: 'py-3',
-        lg: 'py-4 md:text-lg',
-      },
+const bannerVariants = cva('relative w-full flex items-center justify-center px-4 md:px-6 py-2.5 text-sm font-medium', {
+  variants: {
+    variant: {
+      gradient: 'bg-linear-to-r from-amber-800 via-amber-700 to-teal-800 text-white',
+      subtle: 'bg-[hsl(var(--background))] border-b border-border/60 text-foreground',
+      accent: 'bg-[hsl(var(--primary)/0.14)] text-foreground border-b border-primary/20',
     },
-    defaultVariants: { variant: 'gradient', size: 'md' },
+    size: {
+      sm: 'py-2 text-xs md:text-sm',
+      md: 'py-2.5 text-sm',
+      lg: 'py-3.5 text-sm md:text-base',
+    },
   },
-);
+  defaultVariants: { variant: 'gradient', size: 'md' },
+});
 
 export interface AnnouncementBannerProps extends VariantProps<typeof bannerVariants> {
   icon?: ReactNode;
@@ -33,22 +30,25 @@ export interface AnnouncementBannerProps extends VariantProps<typeof bannerVaria
   ctaLabel?: string;
   ctaExternal?: boolean;
   className?: string;
-  dismissible?: boolean; // future enhancement
+  dismissible?: boolean;
 }
 
 export function AnnouncementBanner({
-  icon = <Sparkles className="h-5 w-5 shrink-0 text-yellow-300" />,
+  icon = <Sparkles className="h-4 w-4 shrink-0 text-amber-200" />,
   label = 'NEW',
   message,
   ctaHref,
   ctaLabel = 'Learn more',
   ctaExternal = false,
   className,
-  variant,
+  variant = 'gradient',
   size,
 }: AnnouncementBannerProps) {
   const ctaClassName =
-    'inline-flex shrink-0 items-center gap-1 underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors group';
+    variant === 'gradient'
+      ? 'inline-flex shrink-0 items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-white/60 hover:decoration-white transition-colors group'
+      : 'inline-flex shrink-0 items-center gap-1 font-semibold text-primary underline underline-offset-4 hover:opacity-85 transition-opacity group';
+
   const ctaArrow = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,18 +68,22 @@ export function AnnouncementBanner({
 
   return (
     <div className={cn(bannerVariants({ variant, size }), className)}>
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden>
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
         {variant === 'gradient' && (
-          <>
-            <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-40 mask-[linear-gradient(180deg,white,rgba(255,255,255,0))]" />
-            <div className="absolute inset-0 bg-linear-to-r from-amber-500/20 via-amber-400/15 to-teal-500/20 animate-gradient-text" />
-          </>
+          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-35 mask-[linear-gradient(180deg,white,rgba(255,255,255,0))]" />
         )}
       </div>
-      <div className="relative z-10 flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center sm:text-left">
+      <div className="relative z-10 flex max-w-6xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center sm:text-left">
         {icon}
         {label && (
-          <span className="shrink-0 font-semibold bg-linear-to-r from-yellow-300 to-yellow-100 bg-clip-text text-transparent tracking-wide">
+          <span
+            className={cn(
+              'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider',
+              variant === 'gradient'
+                ? 'border border-white/25 bg-slate-950/35 text-amber-100'
+                : 'border border-primary/25 bg-primary/10 text-primary',
+            )}
+          >
             {label}
           </span>
         )}

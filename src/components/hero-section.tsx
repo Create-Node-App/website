@@ -25,10 +25,10 @@ export function HeroSection({
   return (
     <section
       className={cn(
-        'relative overflow-hidden w-full py-16 md:py-24 lg:py-32 xl:py-44',
+        'relative overflow-hidden w-full',
         subtle
-          ? 'bg-linear-to-b from-background to-background/80'
-          : 'bg-linear-to-b from-background via-background/60 to-background/20',
+          ? 'py-10 md:py-14 lg:py-16 bg-linear-to-b from-background to-background/80'
+          : 'py-16 md:py-24 lg:py-32 xl:py-36 bg-linear-to-b from-background via-background/60 to-background/20',
         className,
       )}
     >

@@ -10,26 +10,26 @@ type FeaturedTemplateProps = Pick<Template, 'name' | 'slug' | 'description' | 't
 
 export function FeaturedTemplate({ name, slug, description, type: _, category, labels }: FeaturedTemplateProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden border-primary/10 transition-all duration-300 group gradient-border-subtle hover-raise elevation-low hover:elevation-md bg-card/80 backdrop-blur-sm">
+    <Card className="flex flex-col h-full overflow-hidden border-border/70 transition-all duration-300 group gradient-border-subtle hover-raise elevation-low hover:elevation-md bg-card/90 backdrop-blur-sm">
       <CardHeader className="pb-0">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-10 w-10 shrink-0 rounded-md bg-linear-to-br from-primary/20 to-teal-600/20 flex items-center justify-center group-hover:from-primary/40 group-hover:to-teal-600/40 transition-all duration-300">
-            <Package className="h-5 w-5 text-primary" />
+          <div className="h-10 w-10 shrink-0 rounded-md bg-linear-to-br from-primary/15 to-teal-600/15 flex items-center justify-center group-hover:from-primary/25 group-hover:to-teal-600/25 transition-all duration-300">
+            <Package className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
           <div className="text-xs font-medium text-muted-foreground truncate">{category}</div>
         </div>
-        <CardTitle className="text-xl leading-snug group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-primary group-hover:to-teal-600 transition-all duration-300">
+        <CardTitle className="text-xl leading-snug text-foreground group-hover:text-primary transition-colors duration-300">
           {name}
         </CardTitle>
-        <CardDescription className="line-clamp-3">{description}</CardDescription>
+        <CardDescription className="line-clamp-3 text-muted-foreground">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pt-4">
-        <div className="flex flex-wrap gap-1 mb-4">
+        <div className="flex flex-wrap gap-1.5 mb-4">
           {labels.slice(0, 3).map((label) => (
             <Badge
               key={label}
               variant="secondary"
-              className="text-xs bg-secondary/50 backdrop-blur-xs transition-all duration-300 hover:bg-primary/20"
+              className="text-xs backdrop-blur-xs transition-all duration-300 hover:bg-primary/15"
             >
               {label}
             </Badge>

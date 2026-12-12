@@ -13,14 +13,16 @@ interface StatsBarProps {
   categoriesCount?: number;
 }
 
-function Counter({ target, duration = 1200 }: { target: number; duration?: number }) {
-  const [count, setCount] = useState(0);
+function Counter({ target, duration = 900 }: { target: number; duration?: number }) {
+  const [count, setCount] = useState(target);
   const hasRun = useRef(false);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasRun.current) {
@@ -36,7 +38,7 @@ function Counter({ target, duration = 1200 }: { target: number; duration?: numbe
           requestAnimationFrame(tick);
         }
       },
-      { threshold: 0.5 },
+      { threshold: 0.4 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -48,20 +50,20 @@ function Counter({ target, duration = 1200 }: { target: number; duration?: numbe
 export function StatsBar({ templatesCount, extensionsCount, categoriesCount }: StatsBarProps) {
   const stats: Stat[] = [
     { value: templatesCount ?? 10, label: 'Templates' },
-    { value: extensionsCount ?? 51, label: 'Extensions' },
-    { value: categoriesCount ?? 12, label: 'Categories' },
+    { value: extensionsCount ?? 57, label: 'Extensions' },
+    { value: categoriesCount ?? 6, label: 'Categories' },
     { value: 'MIT', label: 'Licensed' },
   ];
 
   return (
-    <div className="w-full border-y border-border/50 bg-muted/20">
+    <div className="w-full border-y border-border/60 bg-muted/25">
       <div className="container flex flex-wrap items-center justify-center gap-x-10 gap-y-4 py-6 md:gap-x-16">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center gap-0.5">
             <span className="font-display text-2xl font-bold text-foreground md:text-3xl">
               {typeof stat.value === 'number' ? <Counter target={stat.value} /> : stat.value}
             </span>
-            <span className="text-xs text-muted-foreground uppercase tracking-widest">{stat.label}</span>
+            <span className="text-xs font-medium text-muted-foreground uppercase tracking-widest">{stat.label}</span>
           </div>
         ))}
       </div>

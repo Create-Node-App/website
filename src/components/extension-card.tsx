@@ -7,34 +7,36 @@ import type { Extension } from '@/lib/schemas';
 
 interface ExtensionCardProps {
   extension: Extension;
-  templateSlug?: string; // Optional template slug for context-aware linking
+  templateSlug?: string;
 }
 
 export function ExtensionCard({ extension, templateSlug }: ExtensionCardProps) {
-  // Determine the link based on context
   const href = templateSlug
     ? `/templates/${templateSlug}/extensions/${extension.slug}`
     : `/extensions/${extension.slug}`;
 
   return (
-    <Link href={href}>
-      <Card className="flex flex-col h-full overflow-hidden border-primary/10 transition-all duration-300 hover:shadow-md hover:shadow-amber-500/10 hover:-translate-y-2 cursor-pointer group gradient-border-subtle hover-raise bg-card/70 backdrop-blur-xs">
+    <Link
+      href={href}
+      className="block h-full rounded-xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <Card className="flex flex-col h-full overflow-hidden border-border/70 transition-all duration-300 hover:shadow-md hover:shadow-amber-500/10 cursor-pointer group gradient-border-subtle hover-raise bg-card/90 backdrop-blur-xs">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2 mb-2">
-            <div className="h-10 w-10 rounded-md bg-linear-to-br from-teal-600/20 to-amber-500/20 flex items-center justify-center group-hover:from-teal-600/40 group-hover:to-amber-500/40 transition-all duration-300">
-              <Puzzle className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+            <div className="h-10 w-10 rounded-md bg-linear-to-br from-teal-600/15 to-amber-500/15 flex items-center justify-center">
+              <Puzzle className="h-5 w-5 text-teal-700 dark:text-teal-300" aria-hidden="true" />
             </div>
             <div className="text-xs font-medium text-muted-foreground">{extension.category}</div>
           </div>
-          <CardTitle className="text-xl leading-snug group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-teal-600 group-hover:to-amber-500 transition-all duration-300">
+          <CardTitle className="text-xl leading-snug text-foreground group-hover:text-primary transition-colors duration-300">
             {extension.name}
           </CardTitle>
-          <CardDescription className="line-clamp-3">{extension.description}</CardDescription>
+          <CardDescription className="line-clamp-3 text-muted-foreground">{extension.description}</CardDescription>
           <div className="flex flex-wrap gap-1 mt-2">
             {(Array.isArray(extension.type) ? extension.type : [extension.type]).map((t) => (
               <span
                 key={t}
-                className="text-[10px] rounded border border-border/60 px-1.5 py-0.5 text-muted-foreground font-mono"
+                className="text-[11px] rounded border border-border/80 bg-muted/40 px-1.5 py-0.5 text-muted-foreground font-mono"
               >
                 {t}
               </span>
@@ -42,13 +44,9 @@ export function ExtensionCard({ extension, templateSlug }: ExtensionCardProps) {
           </div>
         </CardHeader>
         <CardContent className="flex-1 pt-2">
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {extension.labels.slice(0, 3).map((label) => (
-              <Badge
-                key={label}
-                variant="secondary"
-                className="text-xs bg-secondary/50 backdrop-blur-xs transition-all duration-300 hover:bg-teal-600/20"
-              >
+              <Badge key={label} variant="secondary" className="text-xs transition-colors duration-300">
                 {label}
               </Badge>
             ))}
