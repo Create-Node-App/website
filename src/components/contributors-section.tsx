@@ -9,17 +9,17 @@ export function ContributorsSection() {
       <div className="container px-4 md:px-6 relative z-10">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
           <div className="space-y-4">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Open source</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600">
-              Build with us
-            </h2>
+            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium text-foreground">
+              Open source
+            </div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">Build with us</h2>
             <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
               Users scaffold with one command. Contributors improve the CLI, templates, and docs in the open.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button
                 size="lg"
-                className="bg-linear-to-r from-primary to-teal-600 hover:from-primary/90 hover:to-teal-600/90"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
                 asChild
               >
                 <Link href="https://github.com/Create-Node-App/create-node-app/blob/main/CONTRIBUTING.md">
@@ -36,23 +36,23 @@ export function ContributorsSection() {
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Card className="border-primary/10 bg-card/80 gradient-border-subtle">
+            <Card className="border-border/70 bg-card/90 gradient-border-subtle">
               <CardHeader>
-                <ShieldCheck className="h-6 w-6 text-teal-600 mb-2" />
+                <ShieldCheck className="h-6 w-6 text-teal-700 dark:text-teal-400 mb-2" aria-hidden="true" />
                 <CardTitle className="text-lg">Trusted tooling</CardTitle>
                 <CardDescription>CI-friendly scaffolding, MIT license, and curated templates.</CardDescription>
               </CardHeader>
             </Card>
-            <Card className="border-primary/10 bg-card/80 gradient-border-subtle">
+            <Card className="border-border/70 bg-card/90 gradient-border-subtle">
               <CardHeader>
-                <HeartHandshake className="h-6 w-6 text-primary mb-2" />
+                <HeartHandshake className="h-6 w-6 text-primary mb-2" aria-hidden="true" />
                 <CardTitle className="text-lg">Welcoming PRs</CardTitle>
                 <CardDescription>Docs, templates, extensions, and DX fixes are all welcome.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Link
                   href="https://www.npmjs.com/package/create-awesome-node-app"
-                  className="text-sm text-teal-700 dark:text-teal-300 hover:underline"
+                  className="text-sm font-medium text-teal-700 dark:text-teal-300 hover:underline"
                 >
                   npm: create-awesome-node-app
                 </Link>

@@ -1,30 +1,156 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
-  <title id="title">Create Awesome Node App</title>
-  <rect width="1200" height="630" fill="#0f172a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="Create Awesome Node App — Open Graph">
+  <title>Create Awesome Node App — One command. Any stack.</title>
   <defs>
-    <linearGradient id="nest" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f59e0b"/>
-      <stop offset="0.55" stop-color="#d97706"/>
-      <stop offset="1" stop-color="#0d9488"/>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0c2628" />
     </linearGradient>
-    <linearGradient id="glowA" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f59e0b" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    <radialGradient id="ogAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 220) scale(400 320)">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ogTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 440) scale(420 340)">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ogAccent" x1="48" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#14b8a6" />
     </linearGradient>
-    <linearGradient id="glowB" x1="1" y1="0" x2="0" y2="1">
-      <stop stop-color="#0d9488" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+    <linearGradient id="ogTitleGrad" x1="416" y1="270" x2="820" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="48%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#2dd4bf" />
     </linearGradient>
-    <filter id="blur1" x="-50" y="-50" width="1300" height="730" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="80"/>
-    </filter>
+    <linearGradient id="ogHexLeft" x1="76" y1="92" x2="270" y2="444" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="55%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="ogHexRight" x1="256" y1="68" x2="436" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <linearGradient id="ogCore" x1="210" y1="278" x2="302" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <pattern id="ogDotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.2" fill="#94a3b8" fill-opacity="0.16" />
+    </pattern>
   </defs>
-  <g filter="url(#blur1)">
-    <circle cx="220" cy="480" r="220" fill="url(#glowA)"/>
-    <circle cx="980" cy="140" r="260" fill="url(#glowB)"/>
+
+  <rect width="1200" height="630" fill="url(#ogBg)" />
+  <rect width="1200" height="630" fill="url(#ogDotGrid)" />
+  <rect width="1200" height="630" fill="url(#ogAmber)" />
+  <rect width="1200" height="630" fill="url(#ogTeal)" />
+  <rect x="48" y="38" width="180" height="4" rx="2" fill="url(#ogAccent)" />
+
+  <g transform="translate(76 154) scale(0.60)">
+    <rect x="16" y="16" width="480" height="480" rx="108" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="4" />
+    <path
+      d="M 294 84 L 266 68 Q 256 62 246 68 L 96 154 Q 86 160 86 172 L 86 340 Q 86 352 96 358 L 246 444 Q 256 450 266 444 L 416 358 Q 426 352 426 340 L 426 244"
+      stroke="url(#ogHexLeft)"
+      stroke-width="28"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 358 84 L 422 121 Q 434 128 434 142 L 434 188"
+      stroke="url(#ogHexRight)"
+      stroke-width="28"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <rect x="332" y="118" width="52" height="52" rx="14" transform="rotate(30 358 144)" fill="#2dd4bf" />
+    <circle cx="358" cy="144" r="10" fill="#0f172a" />
+
+    <line x1="184" y1="198" x2="256" y2="320" stroke="#fbbf24" stroke-width="22" stroke-linecap="round" />
+    <line x1="322" y1="202" x2="256" y2="320" stroke="#2dd4bf" stroke-width="22" stroke-linecap="round" />
+
+    <circle cx="184" cy="198" r="34" fill="#fbbf24" />
+    <circle cx="184" cy="198" r="13" fill="#0f172a" />
+
+    <circle cx="322" cy="202" r="30" fill="#2dd4bf" />
+    <circle cx="322" cy="202" r="11" fill="#0f172a" />
+
+    <circle cx="256" cy="324" r="46" fill="url(#ogCore)" />
+    <path
+      d="M 240 311 L 254 324 L 240 337 M 259 337 L 274 337"
+      stroke="#0f172a"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
   </g>
-  <rect x="60" y="60" width="1080" height="510" rx="32" fill="#1e293b" stroke="url(#nest)" stroke-opacity="0.55"/>
-  <text x="600" y="250" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="64" font-weight="800" fill="#f8fafc">One command. Any stack.</text>
-  <text x="600" y="330" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="url(#nest)">Create Awesome Node App</text>
-  <text x="600" y="400" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="500" fill="#94a3b8">Choose a template · Add addons · Ship</text>
+
+  <text
+    x="416"
+    y="142"
+    fill="#fbbf24"
+    font-family="'IBM Plex Mono', monospace"
+    font-size="18"
+    font-weight="600"
+    letter-spacing="3"
+  >
+    CREATE-AWESOME-NODE-APP
+  </text>
+
+  <text
+    x="414"
+    y="230"
+    fill="#f8fafc"
+    font-family="'IBM Plex Sans', system-ui, sans-serif"
+    font-size="68"
+    font-weight="700"
+    letter-spacing="-2"
+  >
+    Create Node App
+  </text>
+
+  <text
+    x="416"
+    y="296"
+    fill="url(#ogTitleGrad)"
+    font-family="'IBM Plex Sans', system-ui, sans-serif"
+    font-size="35"
+    font-weight="600"
+    letter-spacing="-0.5"
+  >
+    One command. Any stack.
+  </text>
+
+  <text
+    x="416"
+    y="348"
+    fill="#cbd5e1"
+    font-family="'IBM Plex Sans', system-ui, sans-serif"
+    font-size="21"
+    font-weight="400"
+  >
+    Templates + extensions for Web, APIs, Monorepos, SaaS AI &amp; Vulpi Desktop.
+  </text>
+
+  <rect x="416" y="392" width="664" height="58" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="444" y="428" fill="#fbbf24" font-family="'IBM Plex Mono', monospace" font-size="21" font-weight="600">$</text>
+  <text x="470" y="428" fill="#f8fafc" font-family="'IBM Plex Mono', monospace" font-size="20" font-weight="500">
+    npm create awesome-node-app@latest my-app
+  </text>
+
+  <g font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="16" font-weight="600">
+    <rect x="416" y="482" width="122" height="36" rx="18" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.45" />
+    <text x="477" y="506" text-anchor="middle" fill="#fde68a">React · Vite</text>
+
+    <rect x="552" y="482" width="134" height="36" rx="18" fill="#14b8a6" fill-opacity="0.14" stroke="#14b8a6" stroke-opacity="0.45" />
+    <text x="619" y="506" text-anchor="middle" fill="#99f6e4">Next.js · SaaS</text>
+
+    <rect x="700" y="482" width="138" height="36" rx="18" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.45" />
+    <text x="769" y="506" text-anchor="middle" fill="#fde68a">NestJS · Hono</text>
+
+    <rect x="852" y="482" width="144" height="36" rx="18" fill="#14b8a6" fill-opacity="0.14" stroke="#14b8a6" stroke-opacity="0.45" />
+    <text x="924" y="506" text-anchor="middle" fill="#99f6e4">Vulpi Desktop</text>
+  </g>
 </svg>

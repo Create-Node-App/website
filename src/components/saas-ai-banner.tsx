@@ -29,54 +29,49 @@ const features = [
 
 export function SaasAiBanner() {
   return (
-    <section className="w-full py-12 md:py-20 lg:py-28 relative overflow-hidden bg-linear-to-br from-slate-950 via-slate-900 to-teal-950/80">
-      {/* Animated gradient overlay */}
+    <section className="w-full py-12 md:py-20 lg:py-28 relative overflow-hidden bg-linear-to-br from-slate-950 via-slate-900 to-teal-950/90 text-slate-100">
       <div className="absolute inset-0 z-0 opacity-40">
         <AnimatedGradient />
       </div>
-      {/* Node-graph dot pattern background */}
-      <div className="node-graph-bg absolute inset-0 z-0 opacity-20" />
-      {/* Subtle grid */}
-      <div className="absolute inset-0 bg-grid-white/5 bg-size-[30px_30px] mask-[radial-gradient(white,transparent_80%)] z-0" />
+      <div className="node-graph-bg absolute inset-0 z-0 opacity-20" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-grid-white/5 bg-size-[30px_30px] mask-[radial-gradient(white,transparent_80%)] z-0"
+        aria-hidden="true"
+      />
 
       <div className="container px-4 md:px-6 relative z-10">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
-          {/* Left: content */}
           <div className="space-y-6">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-sm font-medium text-amber-200 backdrop-blur-xs">
-              <span>✨</span>
-              <span>NEW · Flagship</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/15 px-4 py-1.5 text-sm font-medium text-amber-100 backdrop-blur-xs">
+              <span aria-hidden="true">✨</span>
+              <span>Flagship Starter</span>
             </div>
 
-            {/* Heading */}
             <div className="space-y-3">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-linear-to-r from-amber-300 to-teal-300 leading-tight">
                 Next.js SaaS AI Starter
               </h2>
-              <p className="text-lg text-slate-300 max-w-lg">
-                The most complete production-ready SaaS boilerplate in the ecosystem
+              <p className="text-lg text-slate-200 max-w-lg">
+                The most complete production-ready multi-tenant SaaS &amp; AI boilerplate in the ecosystem.
               </p>
             </div>
 
-            {/* Feature pills */}
             <div className="flex flex-wrap gap-2">
               {features.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 backdrop-blur-xs hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-100 backdrop-blur-xs hover:bg-white/15 transition-colors"
                 >
-                  <Icon className="h-3 w-3 text-amber-400 shrink-0" />
+                  <Icon className="h-3 w-3 text-amber-300 shrink-0" aria-hidden="true" />
                   <span>{label}</span>
                 </div>
               ))}
             </div>
 
-            {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button
                 size="lg"
-                className="bg-linear-to-r from-amber-500 to-teal-600 hover:from-amber-400 hover:to-teal-500 text-white shadow-lg shadow-amber-900/40 transition-all duration-300"
+                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold shadow-lg shadow-amber-950/40 transition-all duration-300"
                 asChild
               >
                 <Link href="/templates/nextjs-saas-ai-starter">Get Started →</Link>
@@ -84,7 +79,7 @@ export function SaasAiBanner() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-amber-400/30 bg-white/5 text-slate-200 hover:bg-white/10 hover:border-amber-400/50 backdrop-blur-xs transition-all duration-300"
+                className="border-amber-300/40 bg-slate-900/70 text-slate-100 hover:bg-slate-800 hover:text-white hover:border-amber-300/70 backdrop-blur-xs transition-all duration-300"
                 asChild
               >
                 <a
@@ -98,24 +93,23 @@ export function SaasAiBanner() {
             </div>
           </div>
 
-          {/* Right: code block */}
           <div className="flex items-center justify-center">
-            <div className="w-full rounded-xl border border-amber-400/20 bg-slate-900/80 shadow-2xl shadow-amber-900/30 backdrop-blur-xs overflow-hidden">
-              {/* Terminal bar */}
-              <div className="flex items-center gap-2 border-b border-white/10 bg-slate-800/60 px-4 py-3">
-                <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                <span className="ml-3 text-xs text-slate-400 font-mono">terminal</span>
+            <div className="w-full rounded-xl border border-amber-400/25 bg-slate-900/90 shadow-2xl shadow-amber-950/30 backdrop-blur-xs overflow-hidden">
+              <div className="flex items-center gap-2 border-b border-white/10 bg-slate-800/75 px-4 py-3">
+                <div className="h-3 w-3 rounded-full bg-red-400/85" />
+                <div className="h-3 w-3 rounded-full bg-yellow-400/85" />
+                <div className="h-3 w-3 rounded-full bg-green-400/85" />
+                <span className="ml-3 text-xs text-slate-300 font-mono">terminal</span>
               </div>
-              {/* Code */}
               <div className="p-4 sm:p-6 font-mono text-sm leading-relaxed overflow-x-auto">
-                <p className="text-green-400">$ npx create-awesome-node-app my-saas \</p>
-                <p className="text-slate-300 pl-4">--template nextjs-saas-ai-starter</p>
-                <p className="mt-4 text-slate-500"># ✅ Multi-tenant SaaS scaffold ready</p>
-                <p className="text-slate-500"># ✅ Auth, DB, AI, RBAC — all configured</p>
-                <p className="text-slate-500"># ✅ Zero-config DevContainer included</p>
-                <p className="mt-4 animate-pulse text-amber-400">▊</p>
+                <p className="text-emerald-300">$ npx create-awesome-node-app my-saas \</p>
+                <p className="text-slate-100 pl-4">--template nextjs-saas-ai-starter</p>
+                <p className="mt-4 text-slate-300"># Multi-tenant SaaS scaffold ready</p>
+                <p className="text-slate-300"># Auth, Drizzle, pgvector, PBAC — configured</p>
+                <p className="text-slate-300"># Zero-config DevContainer included</p>
+                <p className="mt-4 animate-pulse text-amber-300" aria-hidden="true">
+                  ▊
+                </p>
               </div>
             </div>
           </div>

@@ -3,92 +3,85 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
+import { BrandLogo } from '@/components/brand-logo';
 import { CommandMenu } from '@/components/command-menu';
 import { PerformanceProvider } from '@/components/performance-provider';
 import { SiteHeader } from '@/components/site-header';
 import { ThemeProvider } from '@/components/theme-provider';
 
-export function LayoutShell({ children }: { children: ReactNode }) {
+interface CatalogStats {
+  templates: number;
+  extensions: number;
+  categories: number;
+}
+
+interface LayoutShellProps {
+  children: ReactNode;
+  catalogStats?: CatalogStats;
+  templatesIndex?: { name: string; slug: string }[];
+  extensionsIndex?: { name: string; slug: string }[];
+}
+
+export function LayoutShell({ children, catalogStats, templatesIndex, extensionsIndex }: LayoutShellProps) {
   const [open, setOpen] = useState(false);
+  const templatesCount = catalogStats?.templates ?? 10;
+  const extensionsCount = catalogStats?.extensions ?? 57;
+  const categoriesCount = catalogStats?.categories ?? 6;
+
   return (
     <PerformanceProvider>
       <ThemeProvider defaultTheme="dark">
         <div className="flex min-h-screen flex-col">
           <SiteHeader onOpenCommand={() => setOpen(true)} />
-          <CommandMenu open={open} onOpenChange={setOpen} />
+          <CommandMenu open={open} onOpenChange={setOpen} templates={templatesIndex} extensions={extensionsIndex} />
           {children}
-          <footer className="w-full border-t mt-16">
-            {/* Stats row */}
+          <footer className="w-full border-t border-border/70 mt-16 bg-muted/20">
             <div className="border-b border-border/50">
               <div className="container flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4 text-xs text-muted-foreground">
                 <span>
-                  <strong className="text-foreground font-display font-semibold">10</strong> templates
+                  <strong className="text-foreground font-display font-semibold">{templatesCount}</strong> templates
                 </span>
-                <span className="text-border">·</span>
+                <span className="text-border" aria-hidden="true">
+                  ·
+                </span>
                 <span>
-                  <strong className="text-foreground font-display font-semibold">51</strong> extensions
+                  <strong className="text-foreground font-display font-semibold">{extensionsCount}</strong> extensions
                 </span>
-                <span className="text-border">·</span>
+                <span className="text-border" aria-hidden="true">
+                  ·
+                </span>
                 <span>
-                  <strong className="text-foreground font-display font-semibold">12</strong> categories
+                  <strong className="text-foreground font-display font-semibold">{categoriesCount}</strong> categories
                 </span>
-                <span className="text-border">·</span>
+                <span className="text-border" aria-hidden="true">
+                  ·
+                </span>
                 <span>MIT licensed</span>
-                <span className="text-border">·</span>
+                <span className="text-border" aria-hidden="true">
+                  ·
+                </span>
                 <span>TypeScript-first</span>
               </div>
             </div>
-            {/* 4-column content */}
             <div className="container py-10">
               <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-                {/* Col 1 — Brand */}
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    {/* Reuse the SVG logo (same as header but slightly smaller) */}
-                    <svg
-                      width="28"
-                      height="28"
-                      viewBox="0 0 36 36"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#f59e0b" />
-                          <stop offset="55%" stopColor="#d97706" />
-                          <stop offset="100%" stopColor="#0d9488" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="18" cy="18" r="5" fill="url(#footerLogoGrad)" />
-                      <circle cx="7" cy="9" r="3.5" fill="#f59e0b" fillOpacity="0.85" />
-                      <circle cx="29" cy="9" r="3.5" fill="#0d9488" fillOpacity="0.85" />
-                      <circle cx="18" cy="30" r="3.5" fill="#0d9488" fillOpacity="0.7" />
-                      <line x1="9.5" y1="11" x2="14.5" y2="15" stroke="#f59e0b" strokeOpacity="0.5" strokeWidth="1.5" />
-                      <line
-                        x1="26.5"
-                        y1="11"
-                        x2="21.5"
-                        y2="15"
-                        stroke="#0d9488"
-                        strokeOpacity="0.5"
-                        strokeWidth="1.5"
-                      />
-                      <line x1="18" y1="23" x2="18" y2="26.5" stroke="#0d9488" strokeOpacity="0.5" strokeWidth="1.5" />
-                    </svg>
-                    <span className="font-display text-sm font-semibold">create-node-app</span>
+                  <div className="flex items-center gap-2.5">
+                    <BrandLogo size={28} />
+                    <span className="font-display text-sm font-bold text-foreground">create-node-app</span>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed max-w-[220px]">
-                    One command. Any stack. Compose templates and extensions into production-ready Node.js apps.
+                  <p className="text-xs text-muted-foreground leading-relaxed max-w-[230px]">
+                    One command. Any stack. Compose templates and extensions into production-ready Node.js, web, SaaS
+                    AI, and desktop apps.
                   </p>
                   <p className="text-xs text-muted-foreground">
                     &copy; {new Date().getFullYear()} Create Awesome Node App.
                   </p>
                 </div>
-                {/* Col 2 — Resources */}
+
                 <div className="space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Resources</p>
-                  <nav className="flex flex-col gap-2">
+                  <nav aria-label="Footer resources" className="flex flex-col gap-2">
                     {[
                       { href: '/templates', label: 'Templates' },
                       { href: '/extensions', label: 'Extensions' },
@@ -112,10 +105,10 @@ export function LayoutShell({ children }: { children: ReactNode }) {
                     ))}
                   </nav>
                 </div>
-                {/* Col 3 — Community */}
+
                 <div className="space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Community</p>
-                  <nav className="flex flex-col gap-2">
+                  <nav aria-label="Footer community" className="flex flex-col gap-2">
                     {[
                       { href: 'https://discord.gg/bR5VyATgka', label: 'Discord Community', external: true },
                       { href: 'https://github.com/Create-Node-App', label: 'GitHub Organization', external: true },
@@ -147,46 +140,48 @@ export function LayoutShell({ children }: { children: ReactNode }) {
                     ))}
                   </nav>
                 </div>
-                {/* Col 4 — Ecosystem */}
+
                 <div className="space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Ecosystem</p>
-                  <nav className="flex flex-col gap-2">
-                    <Link
-                      href="https://github.com/Create-Node-App"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm transition-colors hover:text-foreground"
-                    >
-                      <span className="h-2 w-2 rounded-full bg-primary shrink-0" />
-                      <span className="text-muted-foreground hover:text-foreground transition-colors">
-                        Node.js
-                        <span className="ml-1.5 text-[10px] font-medium text-primary/80">live</span>
-                      </span>
-                    </Link>
-                    <Link
-                      href="https://create-awesome-python-app.vercel.app"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm transition-colors hover:text-foreground"
-                    >
-                      <span className="h-2 w-2 rounded-full bg-blue-500 shrink-0" />
-                      <span className="text-muted-foreground hover:text-foreground transition-colors">
-                        Python
-                        <span className="ml-1.5 text-[10px] font-medium text-primary/80">beta</span>
-                      </span>
-                    </Link>
-                    <Link
-                      href="https://create-awesome-vlang-app.vercel.app"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm transition-colors hover:text-foreground"
-                    >
-                      <span className="h-2 w-2 rounded-full bg-violet-500 shrink-0" />
-                      <span className="text-muted-foreground hover:text-foreground transition-colors">
-                        V language
-                        <span className="ml-1.5 text-[10px] font-medium text-primary/80">live</span>
-                      </span>
-                    </Link>
+                  <nav aria-label="Footer ecosystem" className="flex flex-col gap-2">
+                    {[
+                      {
+                        href: 'https://github.com/Create-Node-App',
+                        label: 'Node.js',
+                        badge: 'live',
+                        dot: 'bg-primary',
+                      },
+                      {
+                        href: 'https://create-awesome-python-app.vercel.app',
+                        label: 'Python',
+                        badge: 'live',
+                        dot: 'bg-blue-600 dark:bg-blue-400',
+                      },
+                      {
+                        href: 'https://create-awesome-vlang-app.vercel.app',
+                        label: 'V language',
+                        badge: 'live',
+                        dot: 'bg-violet-600 dark:bg-violet-400',
+                      },
+                      {
+                        href: 'https://github.com/Create-Rust-App',
+                        label: 'Rust',
+                        badge: 'live',
+                        dot: 'bg-orange-600 dark:bg-orange-400',
+                      },
+                    ].map((eco) => (
+                      <Link
+                        key={eco.label}
+                        href={eco.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <span className={`h-2 w-2 rounded-full ${eco.dot} shrink-0`} aria-hidden="true" />
+                        <span>{eco.label}</span>
+                        <span className="text-[11px] font-semibold text-primary">{eco.badge}</span>
+                      </Link>
+                    ))}
                   </nav>
                 </div>
               </div>

@@ -70,14 +70,6 @@
   }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
@@ -98,93 +90,82 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    /* Cozy nest brand: amber primary + teal accent */
+    /* Cozy nest brand: WCAG 2.2 AA accessible warm amber + deep teal */
     --background: 40 100% 98%;
-    --foreground: 215 28% 17%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 215 28% 17%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 28% 17%;
-    --primary: 38 92% 50%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 28 90% 37%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 33% 96%;
-    --secondary-foreground: 215 28% 17%;
-    --muted: 40 33% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 175 77% 94%;
-    --accent-foreground: 175 84% 20%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 33 100% 88%;
-    --input: 33 100% 88%;
-    --ring: 38 92% 50%;
-    --brand-teal: 175 77% 32%;
+    --secondary: 39 38% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 39 38% 94%;
+    --muted-foreground: 215 22% 35%;
+    --accent: 175 65% 92%;
+    --accent-foreground: 175 84% 21%;
+    --destructive: 0 76% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 45% 86%;
+    --input: 35 45% 86%;
+    --ring: 28 90% 37%;
+    --brand-teal: 175 84% 25%;
     --radius: 0.75rem;
-    /* New semantic tokens */
     --radius-sm: 0.5rem;
     --radius-lg: 1.25rem;
-    --shadow-color: 38 80% 20%;
-    --shadow-elevation-low: 0 1px 2px -1px hsl(var(--shadow-color) / 0.2), 0 1px 3px hsl(var(--shadow-color) / 0.12);
+    --shadow-color: 32 60% 18%;
+    --shadow-elevation-low: 0 1px 2px -1px hsl(var(--shadow-color) / 0.14), 0 1px 3px hsl(var(--shadow-color) / 0.08);
     --shadow-elevation-md:
-      0 2px 4px -2px hsl(var(--shadow-color) / 0.22), 0 4px 6px -1px hsl(var(--shadow-color) / 0.16);
+      0 4px 10px -2px hsl(var(--shadow-color) / 0.14), 0 2px 6px -1px hsl(var(--shadow-color) / 0.08);
     --shadow-elevation-high:
-      0 8px 16px -4px hsl(var(--shadow-color) / 0.28), 0 6px 20px -2px hsl(var(--shadow-color) / 0.2);
-    /* Gradient tokens — amber → teal nest */
-    --gradient-primary: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(32 91% 44%) 55%, hsl(175 77% 32%) 100%);
-    --gradient-accent: linear-gradient(
-      135deg,
-      hsl(38 92% 50% / 0.9),
-      hsl(32 91% 44% / 0.85) 45%,
-      hsl(175 77% 32% / 0.85)
-    );
+      0 10px 24px -4px hsl(var(--shadow-color) / 0.18), 0 6px 16px -2px hsl(var(--shadow-color) / 0.12);
+    /* WCAG AA accessible gradient stops on light background */
+    --gradient-primary: linear-gradient(135deg, #b45309 0%, #9a3412 45%, #0f766e 100%);
+    --gradient-accent: linear-gradient(135deg, #b45309 0%, #0f766e 100%);
     --gradient-radial:
-      radial-gradient(circle at 30% 20%, hsl(38 92% 50% / 0.28), transparent 60%),
-      radial-gradient(circle at 70% 60%, hsl(175 77% 32% / 0.22), transparent 65%);
-    /* Surface layering */
-    --surface: hsl(var(--background) / 0.75);
-    --surface-hover: hsl(var(--background) / 0.9);
+      radial-gradient(circle at 25% 20%, hsl(38 92% 50% / 0.16), transparent 58%),
+      radial-gradient(circle at 75% 65%, hsl(175 77% 32% / 0.14), transparent 62%);
+    --surface: hsl(var(--background) / 0.85);
+    --surface-hover: hsl(var(--background) / 0.96);
     --surface-border: hsl(var(--border));
-    /* Glow tokens */
-    --amber-glow: rgba(245, 158, 11, 0.12);
-    --teal-glow: rgba(13, 148, 136, 0.1);
-    /* Node-graph motif */
-    --node-dot: rgba(245, 158, 11, 0.6);
-    /* Font variables */
+    --amber-glow: rgba(217, 119, 6, 0.1);
+    --teal-glow: rgba(13, 148, 136, 0.08);
+    --node-dot: rgba(180, 83, 9, 0.45);
   }
 
   .dark {
-    --background: 222 47% 11%;
+    --background: 222 47% 9%;
     --foreground: 210 40% 98%;
-    --card: 217 33% 17%;
+    --card: 217 33% 14%;
     --card-foreground: 210 40% 98%;
-    --popover: 217 33% 17%;
+    --popover: 217 33% 14%;
     --popover-foreground: 210 40% 98%;
-    --primary: 38 92% 50%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
+    --primary: 38 92% 52%;
+    --primary-foreground: 222 47% 9%;
+    --secondary: 217 33% 19%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 175 40% 18%;
-    --accent-foreground: 175 70% 75%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 215 25% 27%;
-    --input: 215 25% 27%;
-    --ring: 38 92% 50%;
-    --brand-teal: 175 70% 40%;
-    --shadow-color: 38 60% 8%;
-    --surface: hsl(var(--background) / 0.55);
-    --surface-hover: hsl(var(--background) / 0.7);
+    --muted: 217 30% 17%;
+    --muted-foreground: 215 20% 72%;
+    --accent: 175 42% 17%;
+    --accent-foreground: 174 75% 78%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 25%;
+    --input: 215 25% 25%;
+    --ring: 38 92% 52%;
+    --brand-teal: 174 72% 48%;
+    --shadow-color: 222 60% 4%;
+    --gradient-primary: linear-gradient(135deg, #fbbf24 0%, #f59e0b 48%, #2dd4bf 100%);
+    --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #2dd4bf 100%);
+    --gradient-radial:
+      radial-gradient(circle at 25% 20%, hsl(38 92% 50% / 0.22), transparent 58%),
+      radial-gradient(circle at 75% 65%, hsl(175 77% 32% / 0.18), transparent 62%);
+    --surface: hsl(var(--background) / 0.72);
+    --surface-hover: hsl(var(--background) / 0.88);
     --amber-glow: rgba(245, 158, 11, 0.08);
     --teal-glow: rgba(13, 148, 136, 0.07);
-    --node-dot: rgba(245, 158, 11, 0.35);
+    --node-dot: rgba(245, 158, 11, 0.3);
   }
 }
 
@@ -193,7 +174,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans), system-ui, sans-serif;
   }
   h1,
@@ -204,13 +185,11 @@
   }
 }
 
-/* ─── Display font helper ─────────────────────────────── */
 .font-display {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
-/* ─── Noise texture overlay ───────────────────────────── */
 .bg-noise {
   position: relative;
 }
@@ -226,16 +205,14 @@
   mix-blend-mode: overlay;
 }
 
-/* ─── Node-graph dot pattern ─────────────────────────── */
 .node-graph-bg {
-  background-image: radial-gradient(circle, hsl(var(--primary) / 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(circle, hsl(var(--primary) / 0.16) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 .dark .node-graph-bg {
   background-image: radial-gradient(circle, hsl(var(--primary) / 0.12) 1px, transparent 1px);
 }
 
-/* Focus ring utility (accessible) */
 .focus-ring {
   @apply outline-hidden ring-2 ring-offset-2 ring-offset-background ring-[hsl(var(--primary))];
 }
@@ -243,7 +220,6 @@
   @apply outline-hidden ring-1 ring-inset ring-[hsl(var(--primary)/0.7)];
 }
 
-/* Elevation helpers */
 .elevation-low {
   box-shadow: var(--shadow-elevation-low);
 }
@@ -254,22 +230,20 @@
   box-shadow: var(--shadow-elevation-high);
 }
 
-/* Glass panel */
 .glass {
   background: var(--surface);
   backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid hsl(var(--border) / 0.4);
+  border: 1px solid hsl(var(--border) / 0.5);
 }
 .glass-hover:hover {
   background: var(--surface-hover);
 }
 
-/* Hover raise subtle */
 .hover-raise {
   transition:
-    transform 0.35s cubic-bezier(0.4, 0.8, 0.2, 1),
-    box-shadow 0.35s;
+    transform 0.3s cubic-bezier(0.4, 0.8, 0.2, 1),
+    box-shadow 0.3s;
 }
 .hover-raise:hover {
   transform: translateY(-4px);
@@ -279,7 +253,6 @@
   transform: translateY(-1px);
 }
 
-/* Simplified subtle gradient border variant */
 .gradient-border-subtle {
   position: relative;
 }
@@ -300,25 +273,28 @@
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.6;
+  opacity: 0.65;
   pointer-events: none;
-  transition: opacity 0.4s;
+  transition: opacity 0.3s;
 }
 .gradient-border-subtle:hover::before {
   opacity: 1;
 }
 
 .bg-grid-white {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(255 255 255 / 0.05)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(148 163 184 / 0.12)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+}
+
+.dark .bg-grid-white {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(255 255 255 / 0.06)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
 }
 
 .perspective-800 {
   perspective: 800px;
 }
 
-/* Animated gradient text */
 .animate-gradient-text {
-  background-size: 300%;
+  background-size: 200%;
   -webkit-animation: animatedgradient 6s ease infinite alternate;
   animation: animatedgradient 6s ease infinite alternate;
 }
@@ -335,15 +311,12 @@
   }
 }
 
-/* Floating animation */
 .floating {
   animation: floating 3s ease-in-out infinite;
 }
-
 .floating-slow {
   animation: floating 6s ease-in-out infinite;
 }
-
 .floating-delay {
   animation: floating 3s ease-in-out 1.5s infinite;
 }
@@ -353,38 +326,30 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
   100% {
     transform: translateY(0px);
   }
 }
 
-/* Fade in animations */
 .fade-in-up {
-  animation: fadeInUp 0.8s ease forwards;
-  opacity: 0;
+  animation: fadeInUp 0.45s ease forwards;
 }
-
 .fade-in-up-delay-1 {
-  animation: fadeInUp 0.8s ease 0.2s forwards;
-  opacity: 0;
+  animation: fadeInUp 0.45s ease 0.08s both;
 }
-
 .fade-in-up-delay-2 {
-  animation: fadeInUp 0.8s ease 0.4s forwards;
-  opacity: 0;
+  animation: fadeInUp 0.45s ease 0.16s both;
 }
-
 .fade-in-up-delay-3 {
-  animation: fadeInUp 0.8s ease 0.6s forwards;
-  opacity: 0;
+  animation: fadeInUp 0.45s ease 0.24s both;
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -392,18 +357,15 @@
   }
 }
 
-/* Glow effects — warm amber nest */
 .glow {
-  box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.28);
   transition: box-shadow 0.3s ease;
 }
-
 .glow:hover {
-  box-shadow: 0 0 28px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 28px rgba(217, 119, 6, 0.45);
 }
-
 .glow-text {
-  text-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -428,7 +390,6 @@
   }
 }
 
-/* Gradient text utility using token */
 .text-gradient-primary {
   background: var(--gradient-primary);
   -webkit-background-clip: text;
@@ -436,12 +397,10 @@
   color: transparent;
 }
 
-/* Radial backdrop utility */
 .radial-layer {
   background: var(--gradient-radial);
 }
 
-/* Gradient borders */
 .gradient-border {
   position: relative;
   border-radius: var(--radius);
@@ -456,19 +415,17 @@
   left: -1px;
   right: -1px;
   bottom: -1px;
-  background: linear-gradient(45deg, rgba(245, 158, 11, 0.5), rgba(13, 148, 136, 0.5), rgba(245, 158, 11, 0.5));
+  background: linear-gradient(45deg, rgba(217, 119, 6, 0.45), rgba(13, 148, 136, 0.45), rgba(217, 119, 6, 0.45));
   border-radius: calc(var(--radius) + 1px);
   z-index: -1;
   animation: animatedgradient 6s ease infinite alternate;
   background-size: 300%;
 }
 
-/* Shimmer effect */
 .shimmer {
   position: relative;
   overflow: hidden;
 }
-
 .shimmer::after {
   content: '';
   position: absolute;
@@ -476,7 +433,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
   transform: rotate(30deg);
   animation: shimmer 6s infinite;
 }

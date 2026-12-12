@@ -1,4 +1,4 @@
-import { ArrowRight, Layers, Server, Sparkles, Workflow } from 'lucide-react';
+import { ArrowRight, Layers, Monitor, Server, Sparkles, Workflow } from 'lucide-react';
 import Link from 'next/link';
 import type { ElementType } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -20,78 +20,96 @@ interface Recipe {
   href: string;
 }
 
-const recipes: Recipe[] = [
-  {
-    title: 'Modern SPA',
-    description: 'React + Vite with Tailwind and Zustand for a fast client app.',
-    icon: Layers,
-    labels: ['React', 'Vite', 'Tailwind', 'Zustand'],
-    command: {
-      base: 'npx create-awesome-node-app my-app ',
-      templateFlag: '--template',
-      templateValue: ' react-vite-boilerplate ',
-      addonsFlag: '--addons',
-      addonsValue: ' tailwind-css zustand vitest-react-testing-library',
+export function RecipesSection({ hasVulpiTemplate = false }: { hasVulpiTemplate?: boolean }) {
+  const recipes: Recipe[] = [
+    {
+      title: 'Modern SPA',
+      description: 'React + Vite with Tailwind and Zustand for a fast client app.',
+      icon: Layers,
+      labels: ['React', 'Vite', 'Tailwind', 'Zustand'],
+      command: {
+        base: 'npx create-awesome-node-app my-app ',
+        templateFlag: '--template',
+        templateValue: ' react-vite-boilerplate ',
+        addonsFlag: '--addons',
+        addonsValue: ' react-tailwindcss react-zustand react-testing-library-with-vitest',
+      },
+      rawCommand:
+        'npm create awesome-node-app@latest my-spa -- --template react-vite-boilerplate --addons react-tailwindcss react-zustand --no-interactive',
+      href: '/templates/react-vite-boilerplate',
     },
-    rawCommand:
-      'npm create awesome-node-app@latest my-spa -- --template react-vite-boilerplate --addons tailwind-css zustand --no-interactive',
-    href: '/templates/react-vite-boilerplate',
-  },
-  {
-    title: 'Full-stack web',
-    description: 'Next.js with Auth.js and Drizzle for a production app foundation.',
-    icon: Workflow,
-    labels: ['Next.js', 'Auth.js', 'Drizzle', 'PostgreSQL'],
-    command: {
-      base: 'npx create-awesome-node-app my-app ',
-      templateFlag: '--template',
-      templateValue: ' nextjs-starter ',
-      addonsFlag: '--addons',
-      addonsValue: ' nextjs-auth nextjs-drizzle-postgres',
+    {
+      title: 'Native Desktop (Vulpi)',
+      description: 'Cross-platform desktop app with React + Vite + native OS WebView and typed IPC.',
+      icon: Monitor,
+      labels: ['Vulpi', 'Desktop', 'React', 'WebView'],
+      command: {
+        base: 'npx create-awesome-node-app my-desktop ',
+        templateFlag: '--template',
+        templateValue: ' vulpi-starter ',
+        addonsFlag: '--addons',
+        addonsValue: ' react-tailwindcss react-zustand',
+      },
+      rawCommand:
+        'npm create awesome-node-app@latest my-desktop -- --template vulpi-starter --addons react-tailwindcss react-zustand --no-interactive',
+      href: hasVulpiTemplate ? '/templates/vulpi-starter' : '/templates',
     },
-    rawCommand:
-      'npm create awesome-node-app@latest my-app -- --template nextjs-starter --addons nextjs-auth nextjs-drizzle-postgres --no-interactive',
-    href: '/templates/nextjs-starter',
-  },
-  {
-    title: 'API platform',
-    description: 'NestJS with Docker and GitHub Actions for a shippable backend.',
-    icon: Server,
-    labels: ['NestJS', 'Docker', 'GitHub Actions', 'OpenAPI'],
-    command: {
-      base: 'npx create-awesome-node-app my-api ',
-      templateFlag: '--template',
-      templateValue: ' nestjs-boilerplate ',
-      addonsFlag: '--addons',
-      addonsValue: ' docker-compose-setup github-setup',
+    {
+      title: 'Full-stack web',
+      description: 'Next.js with Auth.js and Drizzle for a production app foundation.',
+      icon: Workflow,
+      labels: ['Next.js', 'Auth.js', 'Drizzle', 'PostgreSQL'],
+      command: {
+        base: 'npx create-awesome-node-app my-app ',
+        templateFlag: '--template',
+        templateValue: ' nextjs-starter ',
+        addonsFlag: '--addons',
+        addonsValue: ' nextjs-auth nextjs-drizzle-postgres',
+      },
+      rawCommand:
+        'npm create awesome-node-app@latest my-app -- --template nextjs-starter --addons nextjs-auth nextjs-drizzle-postgres --no-interactive',
+      href: '/templates/nextjs-starter',
     },
-    rawCommand:
-      'npm create awesome-node-app@latest my-api -- --template nestjs-boilerplate --addons docker-compose-setup github-setup --no-interactive',
-    href: '/templates/nestjs-boilerplate',
-  },
-  {
-    title: 'SaaS + AI flagship',
-    description: 'Multi-tenant Next.js SaaS with AI, Auth, and pgvector built in.',
-    icon: Sparkles,
-    labels: ['Next.js', 'AI', 'pgvector', 'Multi-tenant'],
-    command: {
-      base: 'npx create-awesome-node-app my-saas ',
-      templateFlag: '--template',
-      templateValue: ' nextjs-saas-ai-starter',
+    {
+      title: 'API platform',
+      description: 'NestJS with Docker and GitHub Actions for a shippable backend.',
+      icon: Server,
+      labels: ['NestJS', 'Docker', 'GitHub Actions', 'OpenAPI'],
+      command: {
+        base: 'npx create-awesome-node-app my-api ',
+        templateFlag: '--template',
+        templateValue: ' nestjs-boilerplate ',
+        addonsFlag: '--addons',
+        addonsValue: ' all-docker all-github-setup',
+      },
+      rawCommand:
+        'npm create awesome-node-app@latest my-api -- --template nestjs-boilerplate --addons all-docker all-github-setup --no-interactive',
+      href: '/templates/nestjs-boilerplate',
     },
-    rawCommand: 'npm create awesome-node-app@latest my-saas -- --template nextjs-saas-ai-starter --no-interactive',
-    href: '/templates/nextjs-saas-ai-starter',
-  },
-];
+    {
+      title: 'SaaS + AI flagship',
+      description: 'Multi-tenant Next.js SaaS with AI, Auth, and pgvector built in.',
+      icon: Sparkles,
+      labels: ['Next.js', 'AI', 'pgvector', 'Multi-tenant'],
+      command: {
+        base: 'npx create-awesome-node-app my-saas ',
+        templateFlag: '--template',
+        templateValue: ' nextjs-saas-ai-starter',
+      },
+      rawCommand: 'npm create awesome-node-app@latest my-saas -- --template nextjs-saas-ai-starter --no-interactive',
+      href: '/templates/nextjs-saas-ai-starter',
+    },
+  ];
 
-export function RecipesSection() {
   return (
     <section className="w-full py-12 md:py-24 lg:py-32 relative overflow-hidden">
       <div className="container px-4 md:px-6 relative z-10">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Popular recipes</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600">
+            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium text-foreground">
+              Popular recipes
+            </div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
               Choose a path. Ship faster.
             </h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
@@ -100,22 +118,21 @@ export function RecipesSection() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-5xl divide-y divide-border/40">
+        <div className="mx-auto max-w-5xl divide-y divide-border/50">
           {recipes.map((recipe, index) => {
             const Icon = recipe.icon;
             return (
               <div
                 key={recipe.title}
-                className={`flex flex-col md:flex-row md:items-center gap-6 py-8 px-4 rounded-lg ${index % 2 === 1 ? 'bg-muted/20' : 'bg-transparent'}`}
+                className={`flex flex-col md:flex-row md:items-center gap-6 py-8 px-4 rounded-lg ${index % 2 === 1 ? 'bg-muted/30' : 'bg-transparent'}`}
               >
-                {/* Left: icon + title + description + labels */}
                 <div className="flex-1 space-y-3 min-w-0">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 shrink-0 rounded-md bg-linear-to-br from-amber-500/20 to-teal-600/20 flex items-center justify-center">
-                      <Icon className="h-5 w-5 text-primary" />
+                      <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg leading-snug">{recipe.title}</h3>
+                      <h3 className="font-semibold text-lg leading-snug text-foreground">{recipe.title}</h3>
                       <p className="text-sm text-muted-foreground">{recipe.description}</p>
                     </div>
                   </div>
@@ -123,7 +140,7 @@ export function RecipesSection() {
                     {recipe.labels.map((label) => (
                       <span
                         key={label}
-                        className="inline-block rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-xs text-muted-foreground"
+                        className="inline-block rounded-full border border-border/70 bg-muted/70 px-2.5 py-0.5 text-xs text-foreground/80"
                       >
                         {label}
                       </span>
@@ -131,15 +148,16 @@ export function RecipesSection() {
                   </div>
                 </div>
 
-                {/* Right: syntax-highlighted command block + actions */}
                 <div className="flex-1 space-y-3 min-w-0">
-                  <div className="rounded-lg bg-card/60 border border-border/50 p-3 font-mono text-xs overflow-x-auto">
+                  <div className="rounded-lg bg-card border border-border/70 p-3 font-mono text-xs overflow-x-auto">
                     <span className="text-muted-foreground">{recipe.command.base}</span>
-                    <span className="text-primary font-medium">{recipe.command.templateFlag}</span>
+                    <span className="text-primary font-semibold">{recipe.command.templateFlag}</span>
                     <span className="text-foreground">{recipe.command.templateValue}</span>
                     {recipe.command.addonsFlag && (
                       <>
-                        <span className="text-[hsl(var(--brand-teal))] font-medium">{recipe.command.addonsFlag}</span>
+                        <span className="text-teal-700 dark:text-teal-300 font-semibold">
+                          {recipe.command.addonsFlag}
+                        </span>
                         <span className="text-foreground">{recipe.command.addonsValue}</span>
                       </>
                     )}
