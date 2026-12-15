@@ -37,11 +37,11 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
           <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
             <div className="fade-in-up-delay-1">
               <div className="flex items-center gap-4 mb-6">
-                <div className="h-16 w-16 rounded-lg bg-linear-to-br from-teal-600/20 to-amber-500/20 flex items-center justify-center floating">
-                  <Puzzle className="h-6 w-6 text-teal-600" />
+                <div className="h-16 w-16 rounded-lg bg-linear-to-br from-teal-600/15 to-amber-500/15 flex items-center justify-center floating">
+                  <Puzzle className="h-6 w-6 text-teal-700 dark:text-teal-300" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-linear-to-r from-teal-600 to-amber-500 animate-gradient-text glow-text">
+                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gradient-primary">
                     {extension.name}
                   </h1>
                   <p className="text-muted-foreground">{extension.category}</p>
@@ -79,9 +79,7 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                 </TabsList>
                 <TabsContent value="overview" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 to-amber-500">
-                      About this extension
-                    </h3>
+                    <h3 className="text-gradient-primary">About this extension</h3>
                     <p>
                       This extension enhances your project with {extension.name} functionality. It's designed to
                       integrate seamlessly with compatible templates and provide additional features to improve your
@@ -92,9 +90,7 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                       {Array.isArray(extension.type) ? extension.type.join(', ') : extension.type} templates, making it
                       versatile for different project types.
                     </p>
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 to-amber-500">
-                      Key Benefits
-                    </h3>
+                    <h3 className="text-gradient-primary">Key Benefits</h3>
                     <ul>
                       <li>Seamless integration with compatible templates</li>
                       <li>Enhanced development experience</li>
@@ -106,16 +102,12 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                 </TabsContent>
                 <TabsContent value="usage" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 to-amber-500">
-                      Getting Started
-                    </h3>
+                    <h3 className="text-gradient-primary">Getting Started</h3>
                     <p>To use this extension with a compatible template, run the following command:</p>
                     <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
                       <p>npx create-awesome-node-app --template [template-name] --addons {extension.slug}</p>
                     </div>
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 to-amber-500">
-                      With Specific Templates
-                    </h3>
+                    <h3 className="text-gradient-primary">With Specific Templates</h3>
                     <p>Here are some examples of using this extension with compatible templates:</p>
                     {compatibleTemplates.slice(0, 2).map((template) => (
                       <div
@@ -131,9 +123,7 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                 </TabsContent>
                 <TabsContent value="features" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-teal-600 to-amber-500">
-                      Core Features
-                    </h3>
+                    <h3 className="text-gradient-primary">Core Features</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose mt-4">
                       {[
                         {
@@ -156,7 +146,7 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                         <Card key={f.title} className="bg-background/50 backdrop-blur-xs border-teal-600/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               {f.title}
                             </CardTitle>
                           </CardHeader>
@@ -178,14 +168,14 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
                 </CardHeader>
                 <CardContent>
                   <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto mb-4">
-                    <p className="text-green-500">$ npx create-awesome-node-app \\</p>
+                    <p className="text-teal-800 dark:text-teal-300 font-semibold">$ npx create-awesome-node-app \\</p>
                     <p className="pl-4">--template [template-name] \\</p>
                     <p className="pl-4">--addons {extension.slug}</p>
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col items-start gap-4">
                   <CopyButton
-                    className="w-full bg-linear-to-r from-teal-600 to-amber-500 hover:from-teal-600/90 hover:to-amber-500/90 glow transition-all duration-300"
+                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 font-semibold"
                     command={`npx create-awesome-node-app --template [template-name] --addons ${extension.slug}`}
                   />
                   <Link href={extension.url} className="w-full" target="_blank" rel="noopener noreferrer">
@@ -233,7 +223,7 @@ export function ExtensionDetailsClient({ extension, compatibleTemplates }: Exten
         <div className="container px-4 md:px-6 relative z-10">
           <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-teal-600 to-amber-500 animate-gradient-text glow-text">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                 Compatible Templates
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">

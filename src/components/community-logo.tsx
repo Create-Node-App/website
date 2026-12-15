@@ -18,6 +18,7 @@ export function CommunityLogo({
       width={size}
       height={size}
       priority={priority}
+      loading="eager"
       className={cn('rounded-md object-cover', className)}
     />
   );

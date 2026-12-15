@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Extension, Template } from '../schemas';
-import { cn, isCompatible, validateExtension, validateTemplate } from '../utils';
+import { cn, formatTypeLabel, isCompatible, validateExtension, validateTemplate } from '../utils';
 
 describe('cn', () => {
   it('should merge class names', () => {
@@ -74,5 +74,28 @@ describe('isCompatible', () => {
     const template = { type: 'react' } as Template;
     const extension = { type: 'nextjs' } as Extension;
     expect(isCompatible(template, extension)).toBe(false);
+  });
+
+  it('should match when template type is an array', () => {
+    const template = { type: ['vulpi', 'react'] } as Template;
+    const reactExt = { type: 'react' } as Extension;
+    const astroExt = { type: ['astro', 'vulpi'] } as Extension;
+    const nextExt = { type: 'nextjs' } as Extension;
+    expect(isCompatible(template, reactExt)).toBe(true);
+    expect(isCompatible(template, astroExt)).toBe(true);
+    expect(isCompatible(template, nextExt)).toBe(false);
+  });
+
+  it('should match when extension type is all', () => {
+    const template = { type: 'vulpi' } as Template;
+    const extension = { type: 'all' } as Extension;
+    expect(isCompatible(template, extension)).toBe(true);
+  });
+});
+
+describe('formatTypeLabel', () => {
+  it('formats string and array types cleanly', () => {
+    expect(formatTypeLabel('vulpi')).toBe('vulpi');
+    expect(formatTypeLabel(['vulpi', 'react'])).toBe('vulpi, react');
   });
 });

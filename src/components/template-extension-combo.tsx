@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Extension, Template } from '@/lib/schemas';
+import { formatTypeLabel } from '@/lib/utils';
 
 interface TemplateExtensionComboProps {
   template: Template;
@@ -20,13 +21,13 @@ export function TemplateExtensionCombo({ template, extension }: TemplateExtensio
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-medium wrap-break-word">{template.name}</h3>
-                  <p className="text-xs text-muted-foreground">{template.type}</p>
+                  <p className="text-xs text-muted-foreground">{formatTypeLabel(template.type)}</p>
                 </div>
               </div>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rotate-90 sm:rotate-0 self-center" />
               <div className="flex min-w-0 items-center gap-3">
                 <div className="h-10 w-10 shrink-0 rounded-md bg-linear-to-br from-teal-600/20 to-amber-500/20 flex items-center justify-center">
-                  <span className="text-sm font-semibold text-teal-600">E</span>
+                  <span className="text-sm font-semibold text-teal-800 dark:text-teal-300">E</span>
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-medium wrap-break-word">{extension.name}</h3>
@@ -36,7 +37,7 @@ export function TemplateExtensionCombo({ template, extension }: TemplateExtensio
             </div>
 
             <div className="bg-muted rounded-md p-3 font-mono text-xs overflow-x-auto">
-              <p className="text-green-500">$ npx create-awesome-node-app \</p>
+              <p className="text-teal-800 dark:text-teal-300 font-semibold">$ npx create-awesome-node-app \</p>
               <p className="pl-4 break-all">--template {template.slug} \</p>
               <p className="pl-4 break-all">--addons {extension.slug}</p>
             </div>

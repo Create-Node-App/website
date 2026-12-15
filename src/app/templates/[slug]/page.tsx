@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTemplatesData } from '@/lib/data';
 import type { Extension } from '@/lib/schemas';
 import { breadcrumbJsonLd, jsonLdScript, SITE_URL, templateSoftwareJsonLd } from '@/lib/seo';
+import { isCompatible } from '@/lib/utils';
 import { TemplateDetailsClient } from './TemplateDetailsClient';
 
 interface TemplatePageProps {
@@ -54,10 +55,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
   const template = templates.find((t) => t.slug === resolved.slug);
   if (!template) notFound();
 
-  const compatibleExtensions: Extension[] = extensions.filter((ext) => {
-    if (Array.isArray(ext.type)) return ext.type.includes(template.type);
-    return ext.type === template.type || ext.type === 'all';
-  });
+  const compatibleExtensions: Extension[] = extensions.filter((ext) => isCompatible(template, ext));
 
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Home', url: SITE_URL },

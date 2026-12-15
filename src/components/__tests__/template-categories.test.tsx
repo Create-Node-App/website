@@ -48,4 +48,23 @@ describe('TemplateCategories', () => {
     const { container } = render(<TemplateCategories categories={[]} />);
     expect(container.textContent).toBe('');
   });
+
+  it('renders desktop-applications category with View Templates link', () => {
+    render(
+      <TemplateCategories
+        categories={[
+          {
+            slug: 'desktop-applications',
+            name: 'Desktop Applications',
+            description: 'Native desktop starters powered by Vulpi.',
+            details: 'System webview rendering and typed IPC.',
+            labels: ['Desktop', 'Vulpi'],
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText('Desktop Applications')).toBeDefined();
+    const link = screen.getByRole('link', { name: /View Templates/ });
+    expect(link.getAttribute('href')).toBe('/templates?category=desktop-applications');
+  });
 });

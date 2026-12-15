@@ -6,6 +6,7 @@ import { AnnouncementBanner } from '@/components/announcement-banner';
 import { CommunityLogo } from '@/components/community-logo';
 import { ContributorsSection } from '@/components/contributors-section';
 import { CopyButton } from '@/components/copy-button';
+import { DesktopSpotlight } from '@/components/desktop-spotlight';
 import { DiscordCommunitySection } from '@/components/discord-community-section';
 import { EcosystemSection } from '@/components/ecosystem-section';
 import { FeaturedTemplate } from '@/components/featured-template';
@@ -25,22 +26,34 @@ export default async function Home() {
   const { templates, categories, extensions } = await getTemplatesData();
 
   const saasTemplate = templates.find((t) => t.slug === 'nextjs-saas-ai-starter');
-  const otherTemplates = templates.filter((t) => t.slug !== 'nextjs-saas-ai-starter');
-  const featuredTemplates = saasTemplate ? [saasTemplate, ...otherTemplates].slice(0, 3) : templates.slice(0, 3);
+  const vulpiTemplate = templates.find((t) => t.slug === 'vulpi-starter');
+  const hasVulpiTemplate = Boolean(vulpiTemplate);
+  const hasVulpiExtension = extensions.some((e) => e.slug === 'vulpi-desktop');
+
+  const prioritySlugs = new Set(['nextjs-saas-ai-starter', 'vulpi-starter']);
+  const otherTemplates = templates.filter((t) => !prioritySlugs.has(t.slug));
+  const prioritized = [saasTemplate, vulpiTemplate, ...otherTemplates].filter((t): t is NonNullable<typeof t> =>
+    Boolean(t),
+  );
+  const featuredTemplates = prioritized.slice(0, 3);
 
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1">
         <AnnouncementBanner
           icon={<CommunityLogo size={20} className="shrink-0 rounded" />}
-          label="NEW"
+          label="COMMUNITY"
           message={
-            <>Join Create Awesome on Discord — chat, good first issues, and collaboration across Node / Python / V.</>
+            <>
+              Join Create Awesome on Discord — chat, good first issues, and collaboration across Node / Python / V /
+              Rust.
+            </>
           }
           ctaHref={DISCORD_INVITE_URL}
           ctaLabel="Join Discord"
           ctaExternal
         />
+
         <HeroSection
           title={
             <>
@@ -49,18 +62,18 @@ export default async function Home() {
               <span className="text-gradient-primary animate-gradient-text">in one command.</span>
             </>
           }
-          description="Choose a template, add addons, and ship a production-ready Node, Web, or AI-ready app from a cozy developer workbench."
+          description="Choose a template, add addons, and ship a production-ready Node, Web, SaaS AI, or Vulpi Desktop app from a cozy developer workbench."
           actions={
             <>
               <CopyButton
                 command={PRIMARY_COMMAND}
                 size="lg"
-                className="bg-linear-to-r from-primary to-teal-600 hover:from-primary/90 hover:to-teal-600/90 glow transition-all duration-300 text-primary-foreground"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 font-semibold"
               />
               <Button
                 size="lg"
                 variant="outline"
-                className="backdrop-blur-xs bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
+                className="backdrop-blur-xs bg-background/60 border-border hover:bg-muted transition-all duration-300"
                 asChild
               >
                 <Link href="/templates">Explore templates</Link>
@@ -70,25 +83,31 @@ export default async function Home() {
           sideVisual={<AnimatedTerminal />}
         />
 
-        <StatsBar templatesCount={templates.length} extensionsCount={extensions.length} categoriesCount={categories.length} />
+        <StatsBar
+          templatesCount={templates.length}
+          extensionsCount={extensions.length}
+          categoriesCount={categories.length}
+        />
 
         <SaasAiBanner />
 
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40 relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-40">
+        <DesktopSpotlight hasVulpiTemplate={hasVulpiTemplate} hasVulpiExtension={hasVulpiExtension} />
+
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/35 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-35">
             <AnimatedGradient />
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm backdrop-blur-xs">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium text-foreground">
                   Featured templates
                 </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                   Start with a solid foundation
                 </h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
-                  Curated starters for frontend, full-stack, and SaaS — not a dump of every option.
+                  Curated starters for frontend, backend, full-stack, and SaaS — ready for extensions out of the box.
                 </p>
               </div>
             </div>
@@ -113,12 +132,7 @@ export default async function Home() {
               )}
             </div>
             <div className="flex justify-center">
-              <Button
-                variant="outline"
-                size="lg"
-                className="backdrop-blur-xs bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                asChild
-              >
+              <Button variant="outline" size="lg" className="backdrop-blur-xs bg-background/60" asChild>
                 <Link href="/templates">
                   View all templates
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -128,14 +142,16 @@ export default async function Home() {
           </div>
         </section>
 
-        <RecipesSection />
+        <RecipesSection hasVulpiTemplate={hasVulpiTemplate} />
 
         <section className="w-full py-12 md:py-24 lg:py-32 relative overflow-hidden">
           <div className="container px-4 md:px-6 relative z-10">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Categories</div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium text-foreground">
+                  Categories
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                   Find your stack
                 </h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
@@ -149,18 +165,18 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40 relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-40">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/35 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-35">
             <AnimatedGradient />
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm backdrop-blur-xs">
+                  <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium text-foreground">
                     How it works
                   </div>
-                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600">
+                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                     Compose, then generate
                   </h2>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
@@ -169,11 +185,7 @@ export default async function Home() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                  <Button
-                    variant="outline"
-                    className="backdrop-blur-xs bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                    asChild
-                  >
+                  <Button variant="outline" className="backdrop-blur-xs bg-background/60" asChild>
                     <Link href="/docs">
                       Read the docs
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -182,19 +194,21 @@ export default async function Home() {
                 </div>
               </div>
               <div className="flex items-center justify-center">
-                <Card className="w-full backdrop-blur-xs bg-card/50 border-primary/10 gradient-border-subtle">
+                <Card className="w-full backdrop-blur-xs bg-card/90 border-border/70 gradient-border-subtle">
                   <CardHeader>
                     <CardTitle>Create your project</CardTitle>
                     <CardDescription>Use the CLI to generate your app</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto">
-                      <p className="text-teal-700 dark:text-teal-300">$ npm create awesome-node-app@latest my-app \</p>
-                      <p className="pl-4">--template react-vite-boilerplate \</p>
-                      <p className="pl-4">--addons tailwind-css zustand github-setup</p>
+                      <p className="text-teal-800 dark:text-teal-300 font-semibold">
+                        $ npm create awesome-node-app@latest my-app \
+                      </p>
+                      <p className="pl-4 text-foreground">--template react-vite-boilerplate \</p>
+                      <p className="pl-4 text-foreground">--addons react-tailwindcss react-zustand all-github-setup</p>
                     </div>
                     <CopyButton
-                      command="npm create awesome-node-app@latest my-app -- --template react-vite-boilerplate --addons tailwind-css zustand github-setup --no-interactive"
+                      command="npm create awesome-node-app@latest my-app -- --template react-vite-boilerplate --addons react-tailwindcss react-zustand all-github-setup --no-interactive"
                       variant="outline"
                       className="w-full"
                     />
@@ -220,7 +234,7 @@ export default async function Home() {
           <div className="container px-4 md:px-6 relative z-10">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600 animate-gradient-text">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary animate-gradient-text">
                   Ready when you are
                 </h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
@@ -231,14 +245,9 @@ export default async function Home() {
                 <CopyButton
                   command={PRIMARY_COMMAND}
                   size="lg"
-                  className="bg-linear-to-r from-primary to-teal-600 hover:from-primary/90 hover:to-teal-600/90 glow transition-all duration-300 text-primary-foreground"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 font-semibold"
                 />
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="backdrop-blur-xs bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                  asChild
-                >
+                <Button size="lg" variant="outline" className="backdrop-blur-xs bg-background/60" asChild>
                   <Link href="/templates">Explore templates</Link>
                 </Button>
               </div>

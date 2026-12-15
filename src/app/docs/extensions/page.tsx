@@ -105,7 +105,7 @@ const categories = [
     name: 'Cross Platform',
     description: 'Extensions targeting multiple platforms simultaneously.',
     icon: <Package className="h-5 w-5 text-primary" />,
-    examples: ['Electron', 'Tauri', 'Capacitor', 'React Native Web'],
+    examples: ['Vulpi Desktop', 'Electron', 'Tauri', 'Capacitor'],
   },
 ];
 

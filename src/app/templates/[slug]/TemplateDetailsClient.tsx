@@ -1,5 +1,5 @@
 'use client';
-import { ArrowLeft, ArrowRight, Check, Code, Github, Package, Puzzle, Server } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Code, Github, Monitor, Package, Puzzle, Server } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import { AnimatedGradient } from '@/components/animated-gradient';
@@ -13,18 +13,25 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Extension, Template } from '@/lib/schemas';
+import { formatTypeLabel } from '@/lib/utils';
 
-function getTemplateIcon(type: string) {
-  switch (type) {
-    case 'react':
-    case 'vue':
-      return <Code className="h-6 w-6 text-primary" />;
-    case 'nestjs':
-    case 'express':
-      return <Server className="h-6 w-6 text-primary" />;
-    default:
-      return <Package className="h-6 w-6 text-primary" />;
+function getTemplateIcon(type: string | string[]) {
+  const types = Array.isArray(type) ? type : [type];
+  if (types.includes('vulpi')) {
+    return <Monitor className="h-6 w-6 text-primary" />;
   }
+  if (types.includes('react') || types.includes('vue')) {
+    return <Code className="h-6 w-6 text-primary" />;
+  }
+  if (
+    types.includes('nestjs') ||
+    types.includes('nestjs-backend') ||
+    types.includes('express') ||
+    types.includes('hono')
+  ) {
+    return <Server className="h-6 w-6 text-primary" />;
+  }
+  return <Package className="h-6 w-6 text-primary" />;
 }
 
 export interface TemplateDetailsClientProps {
@@ -56,7 +63,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                   {getTemplateIcon(template.type)}
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600 animate-gradient-text glow-text">
+                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gradient-primary">
                     {template.name}
                   </h1>
                   <p className="text-muted-foreground">{template.category}</p>
@@ -97,20 +104,17 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 </TabsList>
                 <TabsContent value="overview" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-600">
-                      About this template
-                    </h3>
+                    <h3 className="text-gradient-primary">About this template</h3>
                     <p>
-                      This template provides a solid foundation for building {template.type} applications. It comes with
-                      all the essential tools and configurations to help you get started quickly.
+                      This template provides a solid foundation for building {formatTypeLabel(template.type)}{' '}
+                      applications. It comes with all the essential tools and configurations to help you get started
+                      quickly.
                     </p>
                     <p>
                       The {template.name} template is designed to help developers jumpstart their projects with best
                       practices, modern tooling, and a well-structured codebase.
                     </p>
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-600">
-                      Key Benefits
-                    </h3>
+                    <h3 className="text-gradient-primary">Key Benefits</h3>
                     <ul>
                       <li>Pre-configured development environment</li>
                       <li>Modern tooling and best practices</li>
@@ -122,16 +126,12 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 </TabsContent>
                 <TabsContent value="usage" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-600">
-                      Getting Started
-                    </h3>
+                    <h3 className="text-gradient-primary">Getting Started</h3>
                     <p>To use this template, run the following command:</p>
                     <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
                       <p>npx create-awesome-node-app --template {template.slug}</p>
                     </div>
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-600">
-                      With Extensions
-                    </h3>
+                    <h3 className="text-gradient-primary">With Extensions</h3>
                     <p>You can also add extensions to enhance your template:</p>
                     <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
                       <p>
@@ -147,9 +147,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 </TabsContent>
                 <TabsContent value="features" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-linear-to-r from-primary to-teal-600">
-                      Core Features
-                    </h3>
+                    <h3 className="text-gradient-primary">Core Features</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose mt-4">
                       {[
                         {
@@ -172,7 +170,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                         <Card key={f.title} className="bg-background/50 backdrop-blur-xs border-primary/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               {f.title}
                             </CardTitle>
                           </CardHeader>
@@ -194,13 +192,13 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 </CardHeader>
                 <CardContent>
                   <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto mb-4">
-                    <p className="text-green-500">$ npx create-awesome-node-app \</p>
+                    <p className="text-teal-800 dark:text-teal-300 font-semibold">$ npx create-awesome-node-app \</p>
                     <p className="pl-4">--template {template.slug}</p>
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col items-start gap-4">
                   <CopyButton
-                    className="w-full bg-linear-to-r from-primary to-teal-600 hover:from-primary/90 hover:to-teal-600/90 glow transition-all duration-300"
+                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 font-semibold"
                     command={`npx create-awesome-node-app --template ${template.slug}`}
                   />
                   <Link href={template.url} className="w-full" target="_blank" rel="noopener noreferrer">
@@ -221,7 +219,9 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                 <CardContent className="space-y-4">
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
                     <span className="text-muted-foreground shrink-0">Type</span>
-                    <span className="font-medium min-w-0 wrap-break-word sm:text-right">{template.type}</span>
+                    <span className="font-medium min-w-0 wrap-break-word sm:text-right">
+                      {formatTypeLabel(template.type)}
+                    </span>
                   </div>
                   <Separator />
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
@@ -247,7 +247,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
         <div className="container px-4 md:px-6 relative z-10">
           <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-teal-600 to-amber-500 animate-gradient-text glow-text">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                 Compatible Extensions
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
@@ -302,7 +302,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
           <div className="container px-4 md:px-6 relative z-10">
             <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
               <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600 animate-gradient-text glow-text">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                   Recommended Combinations
                 </h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
@@ -328,9 +328,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
         <div className="container px-4 md:px-6 relative z-10">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-linear-to-r from-primary to-teal-600 animate-gradient-text glow-text">
-                Ready to Build?
-              </h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">Ready to Build?</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                 Start creating your awesome Node.js app with this template
               </p>
@@ -338,7 +336,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button
                 size="lg"
-                className="bg-linear-to-r from-primary to-teal-600 hover:from-primary/90 hover:to-teal-600/90 glow transition-all duration-300"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 font-semibold"
                 onClick={() => {
                   navigator.clipboard?.writeText?.(`npx create-awesome-node-app --template ${template.slug}`);
                 }}

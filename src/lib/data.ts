@@ -1,11 +1,15 @@
 import { getFallbackData } from './mock-data';
 import { type TemplatesData, templatesDataSchema } from './schemas';
 
-const TEMPLATES_URL = 'https://raw.githubusercontent.com/Create-Node-App/cna-templates/main/templates.json';
+const DEFAULT_TEMPLATES_URL = 'https://raw.githubusercontent.com/Create-Node-App/cna-templates/main/templates.json';
+
+function getTemplatesUrl(): string {
+  return process.env.CNA_TEMPLATES_URL || DEFAULT_TEMPLATES_URL;
+}
 
 export async function getTemplatesData(): Promise<TemplatesData> {
   try {
-    const response = await fetch(TEMPLATES_URL, { next: { revalidate: 3600 } }); // Revalidate every hour
+    const response = await fetch(getTemplatesUrl(), { next: { revalidate: 3600 } }); // Revalidate every hour
 
     if (!response.ok) {
       throw new Error(`Failed to fetch templates: ${response.status}`);

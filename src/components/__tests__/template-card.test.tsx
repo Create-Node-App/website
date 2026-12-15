@@ -48,4 +48,20 @@ describe('TemplateCard', () => {
     render(<TemplateCard template={fewLabels} />);
     expect(screen.queryByText(/more/)).toBeNull();
   });
+
+  it('renders desktop-applications category and array type cleanly', () => {
+    const vulpiTemplate: Template = {
+      name: 'Vulpi Vite Starter',
+      description: 'Cross-platform Vulpi desktop app.',
+      url: 'https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vite-starter',
+      type: ['vulpi', 'react'],
+      category: 'desktop-applications',
+      labels: ['Vulpi', 'Desktop', 'WebView'],
+      slug: 'vulpi-starter',
+    };
+    render(<TemplateCard template={vulpiTemplate} />);
+    expect(screen.getByText('Vulpi Vite Starter')).toBeDefined();
+    expect(screen.getByText('desktop-applications')).toBeDefined();
+    expect(screen.getByText('Type: vulpi, react')).toBeDefined();
+  });
 });
